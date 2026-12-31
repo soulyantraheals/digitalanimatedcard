@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#101116" />
+<title>Everglow V11.4 — Digital Greetings Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--bg:#0e1015;--panel:#171a22;--panel2:#1e222c;--line:rgba(255,255,255,.1);--muted:#a3a8b5;--text:#f7f5f0;--gold:#d7b878;--mint:#a8d5c4;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#262331 0,transparent 38%),radial-gradient(ellipse at 100% 45%,#172a2a 0,transparent 34%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 34px 60px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;letter-spacing:.08em}.brandmark{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia;font-size:20px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.24em;font-weight:500;margin-top:3px}.nav{display:flex;gap:28px;color:#c1c4cc;font-size:13px}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:var(--gold)}.top-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);border-radius:99px;padding:10px 15px;color:#e7e5df;background:transparent;font-size:12px}.pill.gold{background:var(--gold);border-color:var(--gold);color:#17130c;font-weight:700}.hero{padding:64px 0 42px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(42px,5.3vw,76px);line-height:1.03;letter-spacing:-.04em;margin:18px 0}.hero h1 em{color:var(--gold);font-weight:400}.hero p{color:#b2b5bf;line-height:1.8;max-width:560px;font-size:15px}.hero-buttons{display:flex;gap:12px;margin-top:26px}.primary{background:var(--gold);color:#1b170f;border:0;border-radius:99px;padding:14px 22px;font-weight:700;font-size:13px}.secondary{background:transparent;color:#f5f2eb;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:14px 22px;font-size:13px}.hero-art{min-height:310px;border:1px solid rgba(215,184,120,.35);border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(135deg,#123a30,#17271f 45%,#302315);display:grid;place-items:center;box-shadow:0 25px 90px #0008}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #d7b87855;border-radius:50%;width:360px;height:360px}.hero-art:after{width:480px;height:480px}.hero-art .ornament{position:absolute;inset:18px;border:1px solid #d7b87866;border-radius:20px}.hero-copy{text-align:center;z-index:1}.hero-copy .tiny{font-size:10px;letter-spacing:.35em;color:#e7c985}.hero-copy strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,64px);font-weight:400;margin:14px 0 6px}.hero-copy span{font-size:12px;color:#e3d7c2}.spark{position:absolute;color:#e8cb86;animation:twinkle 3s ease-in-out infinite}.spark.s1{top:20%;left:18%}.spark.s2{top:25%;right:18%;animation-delay:1s}.spark.s3{bottom:20%;left:26%;animation-delay:1.6s}.spark.s4{bottom:23%;right:25%;animation-delay:.6s}@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:35px 0 18px}.section-head h2{font:500 30px 'Playfair Display',serif;margin:8px 0 0}.section-head p{margin:0;color:var(--muted);font-size:12px}.occasion-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.occasion{border:1px solid var(--line);border-radius:18px;padding:18px;background:#ffffff06;display:flex;align-items:center;gap:14px;text-align:left;color:white;transition:.25s}.occasion:hover,.occasion.active{border-color:var(--gold);background:#d7b87812;transform:translateY(-2px)}.occasion .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#ffffff0d}.occasion strong{display:block;font-size:13px}.occasion small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.workspace{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;margin-top:28px;align-items:start}.panel{background:linear-gradient(145deg,#1b1e27,#151820);border:1px solid var(--line);border-radius:var(--radius);padding:23px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel-title h3{font:500 22px 'Playfair Display',serif;margin:0}.step{font-size:10px;color:var(--gold);letter-spacing:.16em}.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.theme{border:1px solid var(--line);border-radius:14px;padding:7px;background:#ffffff04;color:white;text-align:left;transition:.2s}.theme.active{border-color:var(--gold);box-shadow:0 0 0 1px #d7b87833}.swatch{height:76px;border-radius:9px;position:relative;overflow:hidden}.swatch:after{content:"✦";position:absolute;right:12px;top:9px;color:#fff9;font-size:18px}.theme b{display:block;font-size:11px;margin:9px 3px 2px}.theme small{color:var(--muted);font-size:9px;margin-left:3px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#c2c5cd;letter-spacing:.08em;text-transform:uppercase}.field input,.field textarea,.field select{background:#10131a;border:1px solid #ffffff18;border-radius:11px;padding:12px;color:white;outline:none;width:100%;font-size:12px}.field input:focus,.field textarea:focus{border-color:#d7b87899}.field textarea{min-height:86px;resize:vertical;line-height:1.5}.helper{font-size:10px;color:var(--muted);line-height:1.6;margin-top:10px}.preview-panel{position:sticky;top:18px}.preview-toolbar{display:flex;align-items:center;gap:8px}.preview-toolbar button{font-size:10px;padding:7px 11px;border-radius:99px;background:#ffffff08;border:1px solid var(--line);color:#d6d7dc}.preview-toolbar button.active{background:#d7b878;color:#18140d;border-color:#d7b878}.greeting{min-height:435px;border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 24px;isolation:isolate;transition:background .4s}.greeting:before{content:"";position:absolute;inset:14px;border:1px solid #e5cc8a88;border-radius:12px;z-index:-1}.greeting:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff22;border-radius:50%;z-index:-1}.greeting-inner{max-width:470px;z-index:1}.greeting .mini{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#f0d79b}.greeting h2{font:500 clamp(42px,5vw,66px)/1.04 'Playfair Display',serif;margin:18px 0 12px;text-shadow:0 5px 22px #0005;overflow-wrap:anywhere}.greeting p{font-size:13px;line-height:1.7;color:#fffde8dd;margin:0 auto;max-width:400px}.greeting .from{margin-top:25px;font:italic 17px 'Playfair Display',serif;color:#f0d79b}.greeting .decoration{position:absolute;color:#f3d99a88;font-size:20px;animation:drift 8s ease-in-out infinite}.d1{top:12%;left:13%}.d2{top:22%;right:13%;animation-delay:2s}.d3{bottom:17%;left:20%;animation-delay:3s}.d4{bottom:12%;right:20%;animation-delay:1s}@keyframes drift{0%,100%{transform:translateY(0) rotate(0);opacity:.45}50%{transform:translateY(-16px) rotate(20deg);opacity:1}}.preview-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px;color:var(--muted);font-size:10px}.preview-bottom button{border:0;background:transparent;color:var(--gold);font-size:11px}.actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1}.publishbar{margin-top:35px;border:1px solid #d7b87855;background:linear-gradient(100deg,#d7b87812,#a8d5c40b);border-radius:18px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.publishbar strong{font:500 19px 'Playfair Display',serif}.publishbar p{font-size:11px;color:var(--muted);margin:5px 0 0}.footer{border-top:1px solid var(--line);margin-top:60px;padding-top:22px;display:flex;justify-content:space-between;color:#818693;font-size:10px}.modal{position:fixed;inset:0;background:#050609cc;backdrop-filter:blur(12px);display:none;place-items:center;padding:20px;z-index:20}.modal.open{display:grid}.modal-card{width:min(520px,100%);background:#1a1d26;border:1px solid #ffffff20;border-radius:22px;padding:26px;box-shadow:0 30px 100px #0009}.modal-card h3{font:500 28px 'Playfair Display',serif;margin:0 0 8px}.modal-card p{font-size:12px;color:var(--muted);line-height:1.7}.urlbox{display:flex;gap:8px;margin:18px 0}.urlbox input{flex:1;min-width:0;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:12px;color:#e9d39d;font-size:11px}.modal-actions{display:flex;gap:10px;flex-wrap:wrap}.close{float:right;background:none;border:0;color:#aaa;font-size:22px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e8d39e;color:#19150d;padding:12px 18px;border-radius:99px;font-size:12px;font-weight:700;transition:.3s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.music{display:flex;align-items:center;gap:8px;color:#c8cbd3;font-size:10px}.music button{border:1px solid var(--line);border-radius:50%;width:30px;height:30px;background:#ffffff08;color:white}.small-note{color:#7e8492;font-size:9px;line-height:1.6;margin-top:12px}
+#greeting{box-shadow:0 24px 80px #0008,inset 0 0 80px #fff1;transform:translateZ(0)}
+#greeting:before{inset:18px;border-width:1.5px;box-shadow:0 0 24px #f2d99a35,inset 0 0 22px #fff1;animation:frameGlow 4s ease-in-out infinite}
+#greeting:after{position:absolute;left:50%;top:50%;width:min(75%,340px);height:auto;max-width:calc(100% - 64px);max-height:calc(100% - 64px);aspect-ratio:1;box-sizing:border-box;transform:translate(-50%,-50%);border-color:#ffffff30;box-shadow:0 0 90px #ffffff15;animation:orbit 24s linear infinite;pointer-events:none;z-index:0}
+#greeting canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.greeting-inner{position:relative;z-index:2;animation:revealIn 1.25s cubic-bezier(.18,.72,.2,1) both}
+.greeting .mini{animation:riseIn 1s .15s both;text-shadow:0 0 18px #fff8}.greeting h2{animation:riseIn 1.25s .32s both;text-shadow:0 8px 32px #0009,0 0 34px #fff5}.greeting p{animation:riseIn 1.2s .52s both}.greeting .from{animation:riseIn 1.2s .72s both}
+.greeting .decoration{z-index:1;font-size:clamp(25px,4vw,42px);text-shadow:0 0 20px currentColor;filter:drop-shadow(0 0 12px currentColor)}
+@keyframes revealIn{from{opacity:0;transform:translateY(24px) scale(.94);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes frameGlow{0%,100%{opacity:.55;box-shadow:0 0 12px #f2d99a20}50%{opacity:1;box-shadow:0 0 34px #f2d99a75,inset 0 0 25px #fff2}}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.receiver-cta{display:none;margin:22px 0 0;padding:22px;border:1px solid #d7b87866;border-radius:18px;text-align:center;background:linear-gradient(120deg,#d7b87818,#6e5bc51c,#d7b87812);box-shadow:0 14px 45px #0005}
+.receiver-cta h3{font:500 25px 'Playfair Display',serif;margin:0 0 7px}.receiver-cta p{font-size:12px;color:#b8bbc5;margin:0 0 15px}
+body.recipient-mode .hero,body.recipient-mode #occasions,body.recipient-mode .workspace>.panel:first-child,body.recipient-mode .preview-toolbar,body.recipient-mode .preview-bottom,body.recipient-mode .actions,body.recipient-mode .publishbar,body.recipient-mode .top-actions{display:none!important}
+body.recipient-mode .workspace{display:block;max-width:780px;margin:45px auto}body.recipient-mode .preview-panel{position:static;padding:clamp(14px,4vw,32px)}body.recipient-mode .panel-title{justify-content:center}body.recipient-mode .greeting{min-height:560px}body.recipient-mode .receiver-cta{display:block}
+.checkout-price{font:500 42px 'Playfair Display',serif;color:#f0d79b;margin:12px 0}
+
+/* EVERGLOW 2027: illustrated story scenes */
+.scene-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 20px}
+.scene-choice{display:flex;align-items:center;gap:10px;text-align:left;padding:10px;border-radius:13px;border:1px solid #ffffff18;background:#ffffff05;color:#f5f1e9;transition:.25s;min-width:0}
+.scene-choice:hover,.scene-choice.active{border-color:#d7b878;background:#d7b87814;transform:translateY(-2px);box-shadow:0 8px 24px #0003}
+.scene-thumb{width:64px;height:49px;flex:0 0 64px;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#102c36,#284b57);display:grid;place-items:center;font-size:26px}
+.scene-choice b{font-size:11px;display:block}.scene-choice small{font-size:9px;color:#a3a8b5;display:block;margin-top:3px;line-height:1.35}
+.scene-stage{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:1}
+.scene-stage svg{width:100%;height:100%;display:block;overflow:visible}
+.scene-stage .fly{animation:sleighFly 13s ease-in-out infinite}
+.scene-stage .skier{animation:skiDown 6s ease-in-out infinite alternate;transform-origin:center}
+.scene-stage .elf{animation:elfWork 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.scene-stage .elf:nth-of-type(2n){animation-delay:.8s}
+.scene-stage .starburst{animation:burstGlow 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.scene-stage .train{animation:trainMove 18s linear infinite}
+.scene-stage .smoke{animation:smokeRise 4s ease-out infinite;transform-box:fill-box;transform-origin:bottom}
+.scene-stage .firework{animation:firework 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.scene-stage .firework.delay{animation-delay:1.2s}
+.scene-stage .flame{animation:flame 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes sleighFly{0%,100%{transform:translate(-20px,0) rotate(-2deg)}50%{transform:translate(55px,-26px) rotate(2deg)}}
+@keyframes skiDown{0%{transform:translate(-25px,-8px) rotate(-9deg)}100%{transform:translate(75px,40px) rotate(8deg)}}
+@keyframes elfWork{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(7deg) translateY(-5px)}}
+@keyframes burstGlow{0%,100%{opacity:.45;transform:scale(.75)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes trainMove{0%{transform:translateX(-230px)}100%{transform:translateX(950px)}}
+@keyframes smokeRise{0%{opacity:0;transform:translateY(10px) scale(.5)}50%{opacity:.7}100%{opacity:0;transform:translateY(-32px) scale(1.3)}}
+@keyframes firework{0%{opacity:0;transform:scale(.15)}20%{opacity:1}70%{opacity:.9;transform:scale(1.15)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes flame{from{transform:scaleY(.8);opacity:.8}to{transform:scaleY(1.18);opacity:1}}
+.greeting-inner{z-index:3!important;position:relative;text-shadow:0 2px 18px #0008}
+.greeting .decoration{z-index:2}
+.greeting[data-atmosphere="Valentine’s Day"] .decoration{color:#ffb4c8;text-shadow:0 0 18px #ff6f9c;filter:drop-shadow(0 0 10px #ff8fb3)}
+.greeting[data-atmosphere="Anniversary"] .decoration{color:#f2c7d1;text-shadow:0 0 16px #e6b2c1;filter:drop-shadow(0 0 8px #e6b2c1)}
+.greeting[data-atmosphere="Wedding"] .decoration{color:#f3dfc7}
+.greeting[data-atmosphere="Christmas"] .decoration{color:#f4e7c7}
+.greeting.scene-ski .greeting-inner,.greeting.scene-workshop .greeting-inner{transform:translateY(-28px)}
+.greeting.scene-santa .greeting-inner,.greeting.scene-village .greeting-inner{transform:translateY(-16px)}
+.greeting.scene-snowglobe .greeting-inner{transform:translateY(-18px)}
+@media(max-width:560px){.scene-picker{grid-template-columns:1fr}.scene-choice{padding:8px}.scene-thumb{width:58px;flex-basis:58px}.greeting.scene-ski .greeting-inner,.greeting.scene-workshop .greeting-inner{transform:translateY(-18px)}}
+@media(max-width:700px){body.recipient-mode .workspace{margin:20px auto}body.recipient-mode .greeting{min-height:510px}}
+@media(max-width:900px){.shell{padding:0 20px 40px}.hero{grid-template-columns:1fr;gap:25px;padding-top:45px}.hero-art{min-height:260px}.workspace{grid-template-columns:1fr}.preview-panel{position:static}.occasion-row{grid-template-columns:repeat(2,1fr)}.nav{display:none}}
+@media(max-width:560px){.shell{padding:0 14px 32px}.topbar{height:68px}.top-actions .pill:first-child{display:none}.brand{font-size:16px}.hero{padding:38px 0 25px}.hero p{font-size:13px}.hero-buttons{flex-wrap:wrap}.occasion-row{gap:8px}.occasion{padding:12px;gap:9px}.occasion .ico{width:34px;height:34px}.occasion strong{font-size:11px}.occasion small{font-size:9px}.section-head h2{font-size:25px}.panel{padding:15px}.theme-grid{grid-template-columns:repeat(2,1fr)}.swatch{height:68px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.greeting{min-height:390px;padding:25px 18px}.greeting h2{font-size:48px}.publishbar{align-items:flex-start;flex-direction:column}.publishbar .primary{width:100%}.footer{gap:12px;flex-direction:column}.preview-toolbar{flex-wrap:wrap}}
+
+.moment-highlight{border:1px solid #d7b87866;border-radius:16px;padding:13px 15px;background:linear-gradient(120deg,#d7b87816,#ffffff05);color:#f4e6c6;font:italic 16px 'Playfair Display',serif;margin-top:10px}.experience-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.experience-choice{border:1px solid #ffffff1c;background:#ffffff06;color:#f5f1e9;border-radius:13px;padding:13px 11px;text-align:left;min-height:78px;transition:.2s}
+.experience-choice b{display:block;font-size:11px;margin-bottom:5px}.experience-choice small{display:block;color:#a3a8b5;font-size:9px;line-height:1.45}
+.experience-choice.active{border-color:var(--gold);background:#d7b87817;box-shadow:0 0 0 1px #d7b87833}
+.scene-controls[hidden]{display:none}.greeting.no-story:before{display:block;inset:14px;border:1px solid #e5cc8a88;border-radius:12px;box-shadow:0 0 24px #f2d99a35,inset 0 0 22px #fff1}.greeting.no-story:after{display:block;width:75%;height:auto;aspect-ratio:1;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 90px #ffffff15}.greeting.no-story .scene-stage{display:none!important}.greeting.no-story #motionCanvas{display:block!important}.greeting.no-story .decoration{display:block!important}
+.greeting.no-story{border:1px solid #ffffff28;box-shadow:0 20px 65px #0003}.greeting.no-story .greeting-inner{transform:none!important}
+.greeting.editorial-mode{border-radius:4px;justify-content:flex-start;text-align:left;padding:clamp(35px,7vw,76px);background-image:linear-gradient(90deg,#0005,transparent)!important}
+.greeting.editorial-mode .greeting-inner{max-width:560px}.greeting.editorial-mode h2{font-size:clamp(44px,6vw,76px)}.greeting.editorial-mode p{margin-left:0}
+.greeting.scene-business-contract .greeting-inner{transform:translateY(-78px);max-width:560px;text-shadow:0 2px 14px #0008}.greeting.scene-business-contract .greeting-inner .mini{letter-spacing:.18em}.greeting.scene-business-contract .greeting-inner p{max-width:470px}.scene-stage .friend-figures{transform-box:fill-box;transform-origin:center bottom;animation:friendWarmth 3.5s ease-in-out infinite}.scene-stage .contract-paper{animation:paperLift 4s ease-in-out infinite}.scene-stage .briefcase{animation:caseGlow 3s ease-in-out infinite}@keyframes friendWarmth{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes paperLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes caseGlow{0%,100%{filter:drop-shadow(0 0 2px #d7b87855)}50%{filter:drop-shadow(0 0 12px #d7b878aa)}}
+.scene-stage .proposal-proposer{transform-box:fill-box;transform-origin:center bottom;animation:proposalKneel 3.4s ease-in-out infinite}
+.scene-stage .proposal-ring{transform-box:fill-box;transform-origin:center;animation:ringOffer 2.2s ease-in-out infinite}
+.scene-stage .proposal-flower{transform-box:fill-box;transform-origin:center bottom;animation:flowerOffer 2.8s ease-in-out infinite}
+.scene-stage .proposal-sparkle{transform-box:fill-box;transform-origin:center;animation:burstGlow 1.5s ease-in-out infinite}
+@keyframes proposalKneel{0%,100%{transform:translateY(2px) rotate(0)}45%{transform:translateY(8px) rotate(-2deg)}60%{transform:translateY(8px) rotate(-2deg)}}
+@keyframes ringOffer{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 3px #ffe5a0)}50%{transform:translateY(-8px) scale(1.16);filter:drop-shadow(0 0 13px #ffe5a0)}}
+@keyframes flowerOffer{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-5px)}}
+.scene-stage .couple{transform-box:fill-box;transform-origin:center bottom}.scene-stage .couple-hug{animation:coupleHug 3.8s ease-in-out infinite}.scene-stage .couple-kiss{animation:coupleKiss 4.5s ease-in-out infinite}.scene-stage .rose-petal{animation:petalFall 8s linear infinite}.scene-stage .rose-petal:nth-child(2n){animation-delay:-3s}
+@keyframes coupleHug{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) scale(1.015)}}
+@keyframes coupleKiss{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-3px) rotate(-2deg)}60%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes petalFall{0%{transform:translate(0,-35px) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate(55px,520px) rotate(220deg);opacity:0}}
+@media(max-width:560px){.experience-options{grid-template-columns:1fr}.experience-choice{min-height:0}.greeting.editorial-mode{padding:32px 24px}}
+
+
+.greeting.scene-business-contract .greeting-inner{transform:translateY(-78px);max-width:560px;padding:0 18px;text-shadow:0 2px 16px #10131acc}.greeting.scene-business-contract .greeting-inner h2{margin:12px 0 9px}.greeting.scene-business-contract .greeting-inner p{max-width:470px;line-height:1.55}.scene-stage .friend-figures{transform-box:fill-box;transform-origin:center bottom;animation:friendWarmth 3.5s ease-in-out infinite}.scene-stage .contract-paper{animation:paperLift 4s ease-in-out infinite}.scene-stage .briefcase{animation:caseGlow 3s ease-in-out infinite}@keyframes friendWarmth{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes paperLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes caseGlow{0%,100%{filter:drop-shadow(0 0 2px #d7b87855)}50%{filter:drop-shadow(0 0 12px #d7b878aa)}}
+
+/* Model 3 bulk campaign workspace — integrated into Everglow */
+.bulk-nav{border:1px solid #d7b87866!important;color:var(--gold)!important}
+#bulkStudio{display:none;margin:36px 0 10px;scroll-margin-top:24px}
+#bulkStudio.open{display:block}
+.bulk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bulk-drop{border:1px dashed #d7b87888;border-radius:14px;padding:18px;background:#ffffff05}
+.bulk-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.bulk-table{width:100%;border-collapse:collapse;min-width:760px}
+.bulk-table th,.bulk-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:11px}
+.bulk-table th{color:var(--gold);font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:#ffffff08}
+.bulk-table td{color:#e9e6df}
+.bulk-table .bulk-link{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d7c18e}
+.bulk-action{border:1px solid #ffffff2a;border-radius:8px;background:#ffffff08;color:#f4e8cb;padding:6px 8px;font-size:10px;margin:2px}
+.bulk-action.gold{background:var(--gold);color:#17130c;border-color:var(--gold)}
+.bulk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.bulk-stat{background:#ffffff08;border:1px solid var(--line);border-radius:11px;padding:11px}
+.bulk-stat b{display:block;font:24px 'Playfair Display',serif;color:var(--gold)}
+.bulk-stat span{font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.bulk-help{font-size:10px;color:#a3a8b5;line-height:1.65}
+.bulk-warning{padding:12px;border:1px solid #b78b4b66;border-radius:11px;background:#b78b4b12;color:#e6c995;font-size:11px;line-height:1.6;margin-top:12px}
+.bulk-field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.bulk-field label{font-size:10px;color:#c2c5cd;letter-spacing:.08em;text-transform:uppercase}
+.bulk-field input,.bulk-field textarea{background:#10131a;border:1px solid #ffffff18;border-radius:10px;padding:11px;color:white;width:100%;font:12px 'DM Sans',sans-serif}
+.bulk-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.bulk-buttons button{border-radius:99px;padding:10px 15px;font-size:11px}
+.bulk-primary{background:var(--gold);color:#17130c;border:1px solid var(--gold);font-weight:700}
+.bulk-secondary{background:#ffffff08;color:#eee;border:1px solid #ffffff25}
+@media(max-width:900px){.bulk-grid{grid-template-columns:1fr}}
+
+
+/* V11.4 delivery controls */
+.recipient-mode{margin:0 0 22px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:center;border:1px solid #b99a5a55;background:linear-gradient(110deg,#d9bb7330,#ffffff04)}
+.recipient-mode h3{font-family:Georgia,serif;font-size:22px;margin:5px 0}
+.recipient-mode p,.recipient-mode-help{font-size:12px;color:#aeb2bf;margin:5px 0 0}
+.recipient-mode-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mode-pill{border:1px solid #ffffff2b;background:#11141d;color:#eee;border-radius:999px;padding:11px 16px;cursor:pointer;font:inherit;font-size:12px}
+.mode-pill.active,.mode-pill.gold-mode{background:#d9bb73;color:#191714;border-color:#d9bb73}
+.recipient-mode-help{grid-column:1/-1;border-top:1px solid #ffffff18;padding-top:10px}
+@media(max-width:760px){.recipient-mode{grid-template-columns:1fr}.recipient-mode-actions{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">e</div><div>EVERGLOW<small>THE DIGITAL GREETINGS STUDIO</small></div></div>
+  <nav class="nav"><a href="#occasions">Occasions</a><a href="#studio">Studio</a><a href="#how">How it works</a><a href="#bulkStudio" class="bulk-nav" onclick="toggleBulkStudio(event)">Send to multiple people · Excel</a></nav>
+  <div class="top-actions"><button class="pill" onclick="showToast('Your creations dashboard is coming in the next version.')">My creations</button><button class="pill gold" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">Create a greeting ↗</button></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">A little moment. Beautifully remembered.</div><h1>Make it personal.<br><em>Make it unforgettable.</em></h1><p>Create elegant, animated digital greetings and invitations that feel like a world of their own. Personalize your message, preview the experience, then share a beautiful link with someone special.</p><div class="hero-buttons"><button class="primary" onclick="document.getElementById('occasions').scrollIntoView({behavior:'smooth'})">Explore occasions&nbsp; →</button><button class="secondary" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">See the studio</button></div></div>
+  <div class="hero-art"><div class="ornament"></div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span><div class="hero-copy"><div class="tiny">A SEASON OF WONDER</div><strong>Warm wishes,<br>beautifully sent.</strong><span>Thoughtful greetings, made personal.</span></div></div>
+</section>
+<section id="occasions"><div class="section-head"><div><div class="eyebrow">Begin with a moment</div><h2>Choose your occasion</h2></div><p>More collections arriving soon</p></div>
+<div class="occasion-row">
+<button class="occasion active" data-occ="Christmas" onclick="setOccasion('Christmas',this)"><span class="ico">✧</span><span><strong>Christmas</strong><small>Winter warmth & wonder</small></span></button>
+<button class="occasion" data-occ="New Year" onclick="setOccasion('New Year',this)"><span class="ico">✦</span><span><strong>New Year</strong><small>A beautiful new beginning</small></span></button>
+<button class="occasion" data-occ="Birthday" onclick="setOccasion('Birthday',this)"><span class="ico">✺</span><span><strong>Birthday</strong><small>Celebrate their story</small></span></button>
+<button class="occasion" data-occ="Friendship" onclick="setOccasion('Friendship',this)"><span class="ico">🫶</span><span><strong>Friendship</strong><small>Celebrate your bond</small></span></button><button class="occasion" data-occ="Wedding" onclick="setOccasion('Wedding',this)"><span class="ico">❋</span><span><strong>Wedding & events</strong><small>Invitations with intention</small></span></button>
+<button class="occasion" data-occ="Anniversary" onclick="setOccasion('Anniversary',this)"><span class="ico">♡</span><span><strong>Anniversary</strong><small>Celebrate your journey</small></span></button>
+<button class="occasion" data-occ="Valentine’s Day" onclick="setOccasion('Valentine’s Day',this)"><span class="ico">♥</span><span><strong>Valentine’s Day</strong><small>Love, told beautifully</small></span></button>
+</div></section>
+<section id="studio"><div class="section-head"><div><div class="eyebrow">Your creative space</div><h2>The greeting studio</h2></div><p>Changes appear instantly in your preview</p></div>
+<div class="recipient-mode panel" id="recipientModePanel">
+ <div><div class="eyebrow">01 / DELIVERY</div><h3>Who are you sending this to?</h3><p>Keep the original one-to-one greeting flow, or create personalised links for a group.</p></div>
+ <div class="recipient-mode-actions">
+  <button class="mode-pill active" type="button" onclick="setRecipientMode('single',this)">Single person</button>
+  <button class="mode-pill" type="button" onclick="setRecipientMode('multiple',this)">Multiple people</button>
+  <button class="mode-pill gold-mode" type="button" onclick="openBulkFromStudio()">Upload Excel / CSV ↗</button>
+ </div>
+ <div class="recipient-mode-help" id="recipientModeHelp">Single recipient is selected. Build and publish one greeting as usual.</div>
+</div>
+<div class="workspace">
+<div class="panel">
+ <div class="panel-title"><h3>Choose a design</h3><span class="step">01 / DESIGN</span></div>
+ <div class="theme-grid" id="themeGrid"></div>
+ <div class="panel-title" style="margin-top:23px"><h3>Choose your experience</h3><span class="step">03 / PRESENTATION</span></div>
+ <div class="experience-options" role="group" aria-label="Greeting presentation style">
+  <button class="experience-choice active" data-mode="card" onclick="setExperience('card')"><b>Classic card</b><small>Keep snowfall, bokeh and glowing stars. Turn off story characters and scenes.</small></button>
+  <button class="experience-choice" data-mode="editorial" onclick="setExperience('editorial')"><b>Editorial website</b><small>Typography-led invitation page</small></button>
+  <button class="experience-choice" data-mode="scene" onclick="setExperience('scene')"><b>Story scene</b><small>Animated characters and setting</small></button>
+ </div>
+ <div id="sceneControls" class="scene-controls" hidden>
+  <div class="panel-title" style="margin:18px 0 12px"><h3>Choose a scene</h3><span class="step">OPTIONAL STORY</span></div>
+  <div class="scene-picker" id="scenePicker"></div>
+ </div>
+ <div class="panel-title" style="margin-top:25px"><h3>Begin with a moment</h3><span class="step">02 / INTENTION</span></div>
+ <div class="field full"><label for="momentType">What would you like to say or celebrate?</label><select id="momentType">
+  <option value="general">A thoughtful greeting</option><option value="friendship">Celebrate a friendship</option><option value="gf">Will you be my girlfriend?</option><option value="bf">Will you be my boyfriend?</option><option value="wife">Will you be my wife?</option><option value="husband">Will you be my husband?</option><option value="partner">Will you be my life partner?</option><option value="anniversary">Celebrate our anniversary</option><option value="wedding">Wedding / engagement invitation</option><option value="client">A thank-you for a client</option><option value="corporate">Corporate greeting / business invitation</option>
+ </select></div>
+ <p class="helper" id="momentHint">Choose a moment and Everglow will suggest suitable wording and a matching scene. You can edit everything.</p>
+ <div class="field full" style="margin-top:14px"><label for="effectCombo">Atmosphere combination · background + foreground</label><select id="effectCombo">
+<option value="none-none">None · no background or foreground</option>
+<optgroup label="Single effects · one layer only">
+<option value="hearts-none">Hearts only · foreground</option><option value="stars-none">Stars only · foreground</option><option value="snow-none">Snowflakes only · foreground</option><option value="puppy-none">Puppy only · foreground</option><option value="santa-none">Santa only · foreground</option><option value="reindeer-none">Reindeer only · foreground</option><option value="flowers-none">Flowers only · foreground</option><option value="petals-none">Rose petals only · foreground</option><option value="butterflies-none">Butterflies only · foreground</option><option value="confetti-none">Confetti only · foreground</option>
+<option value="none-bokeh">Bokeh only · background</option><option value="none-snow">Snowfall only · background</option><option value="none-hearts">Hearts only · background</option><option value="none-stars">Stars only · background</option><option value="none-flowers">Flowers only · background</option><option value="none-confetti">Confetti only · background</option>
+</optgroup>
+<optgroup label="Layered combinations">
+<option value="stars-bokeh">Stars + Bokeh</option><option value="snow-snow">Snowflakes + Snowfall</option><option value="hearts-snow">Hearts + Snowfall</option><option value="hearts-hearts">Hearts + Hearts</option><option value="puppy-snow">Puppy + Snowflakes</option><option value="puppy-hearts">Puppy + Hearts</option><option value="santa-snow">Santa + Snowflakes</option><option value="reindeer-snow">Reindeer + Snowfall</option><option value="stars-snow">Stars + Snowfall</option><option value="flowers-bokeh">Flowers + Bokeh</option><option value="petals-hearts">Rose petals + Hearts</option><option value="confetti-stars">Confetti + Stars</option><option value="butterflies-flowers">Butterflies + Flowers</option><option value="fireworks-stars">Fireworks + Stars</option><option value="hearts-bokeh">Hearts + Bokeh</option><option value="puppy-bokeh">Puppy + Bokeh</option>
+</optgroup></select><small class="helper">Choose None, a single effect, or a layered combination. In each value, the first item is the foreground motif and the second is the background atmosphere.</small></div>
+ <div class="field full" style="margin-top:10px"><label for="effectCount">Atmosphere combination · count</label><select id="effectCount"><option value="6">6 · Minimal</option><option value="12">12 · Balanced</option><option value="30" selected>30 · Rich</option></select><small class="helper">Controls the number of floating atmosphere elements. Choose 6, 12 or 30.</small></div>
+ <div class="field full" style="margin-top:10px"><label for="effectSize">Atmosphere combination · size</label><select id="effectSize"><option value="0.7">Small</option><option value="1" selected>Medium</option><option value="1.4">Large</option></select><small class="helper">Adjusts the visual size of both background atmosphere and foreground motifs independently of the count.</small></div>
+ <div class="field full" id="couplePairField" style="margin-top:12px" hidden><label for="couplePair">Who is proposing? (proposer → recipient)</label><select id="couplePair"><option value="man-woman">Man → Woman</option><option value="woman-man">Woman → Man</option><option value="man-man">Man → Man</option><option value="woman-woman">Woman → Woman</option><option value="neutral-neutral">Gender-neutral → Gender-neutral</option></select><small class="helper">The first selection kneels and presents the ring or flowers; the second receives the proposal. You can change this for any moment.</small></div>
+ <div class="panel-title" style="margin-top:25px"><h3>Make it yours</h3><span class="step">03 / PERSONALIZE</span></div>
+ <div class="formgrid">
+  <div class="field"><label for="recipient">Recipient's name</label><input id="recipient" maxlength="40" value="Emma" placeholder="e.g. Emma" /></div>
+  <div class="field"><label for="sender">From</label><input id="sender" maxlength="40" value="With love" placeholder="Your name" /></div>
+  <div class="field full"><label for="headline">Greeting headline</label><input id="headline" maxlength="60" value="Merry Christmas" /></div>
+  <div class="field full"><label for="message">Personal message</label><textarea id="message" maxlength="240">Wishing you warmth, joy and a little magic this season. May the days ahead bring beautiful moments and reasons to smile.</textarea></div>
+  <div class="field"><label for="style">Message style</label><select id="style"><option>Warm & heartfelt</option><option>Elegant & formal</option><option>Short & meaningful</option><option>Playful & cheerful</option><option>Professional</option></select></div>
+  <div class="field"><label for="musicSelect">Sound experience</label><select id="musicSelect"><option value="off">No background audio</option><option value="ambient">Ambient sound (demo)</option></select></div>
+ </div>
+ <p class="helper">Tip: A short, personal message often feels more memorable. Your text is used in the live preview.</p>
+</div>
+<div class="panel preview-panel">
+ <div class="panel-title"><h3>Live experience</h3><div class="preview-toolbar"><button class="active" id="desktopBtn" onclick="setPreview('desktop')">Desktop</button><button id="mobileBtn" onclick="setPreview('mobile')">Mobile</button><button onclick="replay()">↻ Replay</button></div></div>
+ <div class="greeting" id="greeting"><canvas id="motionCanvas" aria-hidden="true"></canvas><div class="scene-stage" id="sceneStage" aria-hidden="true"></div><span class="decoration d1">✧</span><span class="decoration d2">✦</span><span class="decoration d3">✧</span><span class="decoration d4">✦</span><div class="greeting-inner"><div class="mini" id="previewOccasion">MERRY CHRISTMAS</div><h2 id="previewName">Emma!</h2><p id="previewMessage">Wishing you warmth, joy and a little magic this season.</p><div class="from" id="previewFrom">With love</div></div></div>
+ <div class="receiver-cta"><h3>Love this experience?</h3><p>Create a beautiful personalized greeting for someone special.</p><a class="primary" id="receiverCtaLink" href="#studio" onclick="startYourCard();return false;" style="display:inline-block;text-decoration:none">Create your card today ↗</a></div>
+ <div class="preview-bottom"><span>✧ Live preview · Personalized as you type</span><div class="music"><button id="musicBtn" onclick="toggleMusic()">♪</button><span id="musicStatus">Sound off</span></div></div>
+ <div class="actions"><button class="secondary" onclick="replay()">Preview again</button><button class="primary" onclick="publish()">Publish greeting ↗</button></div>
+ <div class="small-note">Preview uses lightweight visual effects. Audio is optional and will only play after an intentional tap.</div>
+</div>
+</div>
+</section>
+
+<section id="bulkStudio">
+ <div class="section-head"><div><div class="eyebrow">Model 3 · campaign tools</div><h2>Send personalised greetings to a list</h2></div><p>Excel upload · individual Everglow links · share</p></div>
+ <div class="panel">
+  <div class="panel-title"><h3>Bulk campaign workspace</h3><span class="step">MODEL 3 / EXCEL CAMPAIGN</span></div>
+  <div class="bulk-grid">
+   <div>
+    <div class="bulk-field"><label>Paste multiple recipients (optional)</label><textarea id="bulkManual" rows="4" placeholder="Receiver Name, Mobile Number, Message Type&#10;Emma, 9876543210, Christmas&#10;Noah, 9876501234, New Year"></textarea><p class="bulk-help">One person per line: Name, Mobile Number, optional Message Type. Or upload an Excel / CSV file below.</p><div class="bulk-buttons"><button class="bulk-secondary" type="button" onclick="loadBulkManual()">Use pasted recipients</button></div></div>
+    <div class="bulk-field"><label>Upload recipient Excel / CSV</label><div class="bulk-drop"><input id="bulkFile" type="file" accept=".xlsx,.xls,.csv"><p class="bulk-help">Required columns: Receiver Name, Mobile Number. Optional: S.No., Message Type. Your file is read in this browser; it is not uploaded to Scrollzea.</p></div></div>
+    <div class="bulk-field"><label>Campaign sender / organisation</label><input id="bulkSender" value="Your Organisation" maxlength="80"></div>
+    <div class="bulk-field"><label>Greeting headline</label><input id="bulkHeadline" value="A Special Message For You" maxlength="80"></div>
+    <div class="bulk-field"><label>Personalised message · variables {{name}}, {{type}}, {{sender}}</label><textarea id="bulkMessage" rows="5">Dear {{name}},\n\nWishing you happiness, good health and success. May your {{type}} be filled with wonderful moments.\n\nWarm wishes,\n{{sender}}</textarea></div>
+    <div class="bulk-field"><label>Recipient footer button text</label><input id="bulkCta" value="Create your message today" maxlength="80"></div>
+    <div class="bulk-field"><label>Scrollzea Gumroad product page</label><input id="bulkGumroad" type="url" placeholder="https://yourname.gumroad.com/l/your-product"></div>
+    <div class="bulk-buttons"><button class="bulk-secondary" onclick="loadBulkSample()">Load sample contacts</button><button class="bulk-primary" id="bulkGenerate" onclick="generateBulkLinks()" disabled>Generate Everglow links</button><button class="bulk-secondary" onclick="clearBulk()">Clear</button></div>
+   </div>
+   <div>
+    <div class="bulk-stats"><div class="bulk-stat"><b id="bulkTotal">0</b><span>Contacts</span></div><div class="bulk-stat"><b id="bulkLinks">0</b><span>Links created</span></div><div class="bulk-stat"><b id="bulkReady">0</b><span>Ready to share</span></div><div class="bulk-stat"><b id="bulkLifetime">0 / 20</b><span>WhatsApp send actions used</span></div></div>
+    <div class="bulk-buttons"><button class="bulk-secondary" id="bulkDownload" onclick="downloadBulkExcel()" disabled>Download Excel with links</button><button class="bulk-secondary" id="bulkCopyAll" onclick="copyAllBulkLinks()" disabled>Copy all links</button></div>
+    <div class="bulk-warning">Plan A · You can create and preview greetings and generate links without limit. Everglow allows 20 WhatsApp handoff actions in this browser; one credit is used whenever you click a recipient’s WhatsApp button. Previewing, copying links and downloading Excel do not use credits. WhatsApp opens a prefilled chat and you must press Send. This browser-only counter is not server-enforced and can be bypassed by clearing browser data or using another browser/device. Forwarded links can be opened by others and are not counted as additional Everglow send actions. The spreadsheet is processed locally. Do not include confidential personal information.</div>
+    <p class="bulk-help" style="margin-top:14px">To use a different Everglow theme or animation, select it in the main greeting studio first. Bulk links inherit the current Everglow design, atmosphere, and presentation settings.</p>
+   </div>
+  </div>
+  <div class="bulk-table-wrap"><table class="bulk-table"><thead><tr><th>S.No.</th><th>Recipient</th><th>Mobile</th><th>Message type</th><th>Unique Everglow link</th><th>Actions</th></tr></thead><tbody id="bulkTbody"><tr><td colspan="6" style="text-align:center;color:#9ca3af">Upload a spreadsheet or load sample contacts.</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section class="publishbar" id="how"><div><strong>A thoughtful greeting is only a link away.</strong><p>Personalize · Preview · Publish · Share. A simple experience, made memorable.</p></div><button class="primary" onclick="publish()">Create your share link&nbsp; ↗</button></section>
+<footer class="footer"><span>© 2026 EVERGLOW STUDIO. A CONCEPT EXPERIENCE.</span><span>Made for meaningful moments · Privacy-minded by design</span></footer>
+</div>
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="modal-card"><button class="close" onclick="closeCheckout()" aria-label="Close">×</button><div class="eyebrow">Secure publishing · One-time purchase</div><h3 id="checkoutTitle">Make it a moment worth sharing.</h3><p>Your greeting is free to design and preview. A one-time publishing fee unlocks your shareable live greeting.</p><div class="checkout-price">₹99 <small style="font:11px 'DM Sans';color:#a3a8b5">one time</small></div><button class="primary" style="width:100%" onclick="demoPayment()">Continue to secure payment ↗</button><div class="small-note">Prototype checkout: no money is collected. Connect Razorpay and verify payment server-side before enabling real publishing.</div></div></div>
+<div class="modal" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" onclick="closeModal()" aria-label="Close">×</button><div class="eyebrow">Payment successful · Ready to share</div><h3 id="modalTitle">Your greeting is ready.</h3><p>Your personalized greeting link has been created in this prototype. Production hosting will turn it into a permanent public page.</p><div class="urlbox"><input id="shareUrl" readonly /><button class="primary" onclick="copyLink()">Copy</button></div><div class="modal-actions"><button class="secondary" onclick="shareWhatsApp()">Share on WhatsApp ↗</button><button class="secondary" onclick="openGreeting()">Open greeting ↗</button></div><div class="small-note">This demo link stores greeting details in its URL. Do not include private information.</div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const themes={
+ 'Christmas':[
+  {name:'Luxury Noel',desc:'Emerald · Gold',bg:'linear-gradient(135deg,#123c31,#183127 52%,#543d20)',text:'#f4dfac'},
+  {name:'Winter Light',desc:'Frost · Silver',bg:'linear-gradient(135deg,#c8d9e4,#829bad 55%,#354e66)',text:'#fff'},
+  {name:'Christmas Eve',desc:'Midnight · Gold',bg:'linear-gradient(135deg,#101c36,#27234b 60%,#4b2c43)',text:'#f4d89a'},
+  {name:'Golden Season',desc:'Champagne · Ivory',bg:'linear-gradient(135deg,#786044,#c2a77a 55%,#473524)',text:'#fff4dc'},
+  {name:'Cranberry',desc:'Burgundy · Rose',bg:'linear-gradient(135deg,#651d37,#a32e50 58%,#321b36)',text:'#ffe0d2'},
+  {name:'Nordic Calm',desc:'Pine · Natural',bg:'linear-gradient(135deg,#263b32,#596d5b 60%,#b1a17c)',text:'#fff2d6'}],
+ 'New Year':[
+  {name:'Midnight Gold',desc:'Black · Gold',bg:'linear-gradient(135deg,#090d19,#24223d 60%,#6c4a24)',text:'#f4d58d'},
+  {name:'Champagne',desc:'Pearl · Gold',bg:'linear-gradient(135deg,#b9a78e,#6c5b4b 58%,#2f2b2b)',text:'#fff1d1'},
+  {name:'Aurora',desc:'Teal · Violet',bg:'linear-gradient(135deg,#092c35,#28566a 48%,#4b3268)',text:'#d5fff1'},
+  {name:'After Dark',desc:'Navy · Silver',bg:'linear-gradient(135deg,#0c1934,#253a5a 60%,#171e37)',text:'#e1eaff'},
+  {name:'Golden Hour',desc:'Bronze · Amber',bg:'linear-gradient(135deg,#4c241b,#a65c31 60%,#d0a45c)',text:'#fff0c9'},
+  {name:'Minimal Luxe',desc:'Ivory · Charcoal',bg:'linear-gradient(135deg,#e9e1d2,#b6aa99 55%,#59534d)',text:'#fff'}],
+ 'Birthday':[
+  {name:'Modern Muse',desc:'Rose · Plum',bg:'linear-gradient(135deg,#4b263c,#a55c72 60%,#e0b39e)',text:'#fff0e7'},
+  {name:'Golden Hour',desc:'Amber · Sand',bg:'linear-gradient(135deg,#694323,#c18a4e 60%,#e5c99a)',text:'#fff5dc'},
+  {name:'Garden Party',desc:'Sage · Blush',bg:'linear-gradient(135deg,#38584b,#82947a 60%,#c79b9b)',text:'#fff4e8'},
+  {name:'Midnight Muse',desc:'Ink · Silver',bg:'linear-gradient(135deg,#171b2b,#3e4560 60%,#8c8190)',text:'#f7e9f0'}],
+ 'Wedding':[
+  {name:'Ivory Heirloom',desc:'Ivory · Gold',bg:'linear-gradient(135deg,#75664f,#c6b99e 60%,#eee1c8)',text:'#fff8e9'},
+  {name:'Botanical',desc:'Olive · Cream',bg:'linear-gradient(135deg,#263c32,#6d8064 60%,#c5b99a)',text:'#fff6df'},
+  {name:'Rose Romance',desc:'Blush · Wine',bg:'linear-gradient(135deg,#6b3d4c,#b47e84 60%,#e2c3b5)',text:'#fff1e9'},
+  {name:'Black Tie',desc:'Black · Champagne',bg:'linear-gradient(135deg,#111318,#34343a 60%,#8c7658)',text:'#f4dfb3'}],
+ 'Anniversary':[
+  {name:'Rose Gold Promise',desc:'Rose · Champagne',bg:'linear-gradient(135deg,#512d3b,#a96d75 58%,#d8b58b)',text:'#fff1e8'},
+  {name:'Timeless Ivory',desc:'Ivory · Taupe',bg:'linear-gradient(135deg,#51483e,#a99b83 60%,#e7d8bf)',text:'#fff8e9'},
+  {name:'Midnight Romance',desc:'Plum · Gold',bg:'linear-gradient(135deg,#211526,#55314e 60%,#a47768)',text:'#ffe8d8'},
+  {name:'Garden Vows',desc:'Sage · Blush',bg:'linear-gradient(135deg,#263d35,#70806c 60%,#c69a9d)',text:'#fff4e8'}],
+ 'Valentine’s Day':[
+  {name:'Velvet Rose',desc:'Crimson · Blush',bg:'linear-gradient(135deg,#481b2d,#9e3451 58%,#d58b91)',text:'#fff0e9'},
+  {name:'Paris at Dusk',desc:'Mauve · Midnight',bg:'linear-gradient(135deg,#211c35,#59405d 60%,#bd8291)',text:'#fff0f1'},
+  {name:'Love Letter',desc:'Ivory · Burgundy',bg:'linear-gradient(135deg,#6c3b42,#b77c79 60%,#e8cdbb)',text:'#fff7ed'},
+  {name:'Soft Romance',desc:'Blush · Pearl',bg:'linear-gradient(135deg,#9b6875,#d7aeb0 60%,#f0dcd1)',text:'#fff'}]
+};
+themes['Friendship']=themes['Birthday'].map((t,i)=>({...t,name:['Warm Memories','Best Friends','Always Together'][i]||t.name,desc:'A friendship celebration'}));
+const sceneCatalog={
+ 'Christmas':[
+  {id:'santa',name:'Santa’s Midnight Flight',desc:'Santa, reindeer and a moving sleigh',icon:'🎅'},
+  {id:'ski',name:'Alpine Ski Adventure',desc:'Snowy peaks and a skier in motion',icon:'⛷️'},
+  {id:'workshop',name:'North Pole Workshop',desc:'Little elves making Christmas magic',icon:'🧝'},
+  {id:'village',name:'Enchanted Winter Village',desc:'Glowing cabins and a passing toy train',icon:'🏘️'},
+  {id:'snowglobe',name:'The Snow Globe',desc:'Snowman, pine trees and falling snow',icon:'☃️'}
+ ],
+ 'New Year':[
+  {id:'fireworks',name:'Midnight Fireworks',desc:'A full skyline celebration',icon:'🎆'},
+  {id:'champagne',name:'Champagne at Midnight',desc:'Elegant glasses and golden bubbles',icon:'🥂'},
+  {id:'clock',name:'The Midnight Countdown',desc:'A grand clock striking twelve',icon:'🕛'},
+  {id:'aurora',name:'Aurora Over the City',desc:'Northern lights and city silhouettes',icon:'🌌'}
+ ],
+ 'Birthday':[
+  {id:'birthday',name:'The Grand Celebration',desc:'Layered cake, candles and confetti',icon:'🎂'},
+  {id:'garden',name:'Secret Garden Party',desc:'Flowers, butterflies and soft lights',icon:'🦋'}
+ ],
+ 'Friendship':[
+  {id:'friendship',name:'Friends for the Journey',desc:'Two friends share a warm side-hug and a keepsake',icon:'🫶'},
+  {id:'friendship-fistbump',name:'The Fist-Bump',desc:'A cheerful celebratory fist-bump',icon:'🤜'}
+ ],
+ 'Wedding':[
+  {id:'wedding',name:'The Garden Ceremony',desc:'Floral arch and candlelit aisle',icon:'💐'},
+  {id:'romance',name:'An Evening in Bloom',desc:'Romantic moonlit floral scene',icon:'🌹'},
+  {id:'couple-hug',name:'A Warm Embrace',desc:'A tender illustrated couple embracing',icon:'🤍'},
+  {id:'couple-kiss',name:'Under the Stars',desc:'A gentle romantic kiss beneath the stars',icon:'💋'}
+ ],
+ 'Anniversary':[
+  {id:'proposal-ring',name:'The Ring Proposal',desc:'A heartfelt kneeling proposal with a ring',icon:'💍'},
+  {id:'proposal-flowers',name:'A Bouquet & A Question',desc:'A kneeling proposal with flowers',icon:'💐'},
+  {id:'couple-hug',name:'A Warm Embrace',desc:'A couple holding each other close',icon:'🤍'},
+  {id:'couple-kiss',name:'Still in Love',desc:'A gentle kiss in a moonlit garden',icon:'💋'},
+  {id:'romance',name:'Our Garden',desc:'A quiet garden filled with roses',icon:'🌹'}
+ ],
+ 'Valentine’s Day':[
+  {id:'proposal-ring',name:'The Ring Proposal',desc:'One partner kneels and offers a sparkling ring',icon:'💍'},
+  {id:'proposal-flowers',name:'A Bouquet & A Question',desc:'One partner kneels with a romantic bouquet',icon:'💐'},
+  {id:'couple-kiss',name:'A Kiss Under the Stars',desc:'A romantic couple beneath a starry sky',icon:'💋'},
+  {id:'couple-hug',name:'Closer Than Ever',desc:'A warm and affectionate embrace',icon:'🤍'},
+  {id:'romance',name:'Rose Petal Evening',desc:'A moonlit garden with drifting petals',icon:'🌹'},
+  {id:'business-contract',name:'The Partnership Agreement',desc:'A formal partnership proposal with contract, pen and briefcase',icon:'📑'}
+ ]
+};
+let currentScene='santa',experienceMode='card';
+let couplePair='man-woman'; let countdownTimer=null;
+function sceneSVG(id){
+ const common=`<defs><linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#e9f5f5"/><stop offset="1" stop-color="#9cb9c0"/></linearGradient><linearGradient id="ground" x2="0" y2="1"><stop stop-color="#f4fbfa"/><stop offset="1" stop-color="#9dbbc4"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe7a2" stop-opacity=".95"/><stop offset="1" stop-color="#ffe7a2" stop-opacity="0"/></radialGradient></defs>`;
+ if(id==='santa') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">${common}<circle cx="735" cy="92" r="62" fill="#f7e6b8" opacity=".2"/><circle cx="735" cy="92" r="42" fill="#fff1c9" opacity=".85"/><path d="M0 360 Q170 270 330 355 T650 340 T900 330 V500 H0Z" fill="#d9e8e7" opacity=".34"/><path d="M0 420 Q220 340 430 410 T900 390 V500 H0Z" fill="#eef7f4" opacity=".7"/><g class="fly" transform="translate(80 95)"><path d="M70 108 Q135 84 220 105 L245 124 Q160 142 80 125Z" fill="#8d2332" stroke="#f2d39b" stroke-width="5"/><path d="M110 104 Q150 50 205 75 L224 104Z" fill="#b52d3d"/><circle cx="169" cy="54" r="17" fill="#e7b99a"/><path d="M149 49 Q170 10 193 45 L188 55Z" fill="#f5f0e5"/><path d="M145 38 L171 5 L197 39Z" fill="#b52d3d"/><circle cx="198" cy="31" r="7" fill="#fff"/><path d="M80 126 Q40 152 18 133 M220 127 Q250 150 278 127" fill="none" stroke="#d6b77d" stroke-width="7" stroke-linecap="round"/><g fill="#8a5b3e" stroke="#e8d2b0" stroke-width="3"><path d="M20 105 Q-4 80 5 52 Q23 71 25 86 Q40 65 58 67 Q53 92 34 102 L39 120Z"/><path d="M-10 102 L-30 84 M-5 95 L-25 67 M40 103 L59 83 M34 94 L46 67" fill="none" stroke-width="5"/><path d="M-2 116 L-8 143 M30 115 L35 143 M58 114 L64 142" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M270 105 Q250 80 260 52 Q278 71 280 86 Q295 65 313 67 Q308 92 289 102 L294 120Z"/><path d="M260 102 L240 84 M265 95 L245 67 M300 103 L319 83 M294 94 L306 67" fill="none" stroke-width="5"/><path d="M268 115 L263 143 M300 115 L305 143 M318 114 L324 142" fill="none" stroke-width="7" stroke-linecap="round"/></g><path d="M-8 150 Q135 165 282 148" stroke="#d6b77d" stroke-width="5" fill="none"/></g><g fill="#fff" opacity=".9"><circle cx="110" cy="120" r="3"/><circle cx="380" cy="95" r="2"/><circle cx="530" cy="150" r="3"/><circle cx="820" cy="235" r="2"/></g></svg>`;
+ if(id==='ski') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">${common}<path d="M0 340 L190 70 355 310 510 95 730 360 900 160 V500 H0Z" fill="#b7d0d4"/><path d="M115 177 L190 70 260 190 220 170 190 184 163 159Z M438 185 L510 95 585 190 548 171 515 183 485 159Z" fill="#f8ffff"/><path d="M0 365 Q230 270 450 360 T900 340 V500 H0Z" fill="url(#ground)"/><path d="M0 420 Q250 330 480 405 T900 385" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/><g fill="#173d36"><path d="M70 365 l35 -110 35 110h-22l22 36H70l22-36Z M780 350l30-95 32 95h-20l20 33h-82l20-33Z"/><path d="M130 400l25-80 27 80h-16l17 28h-70l17-28Z"/></g><g class="skier"><circle cx="365" cy="245" r="13" fill="#e4b998"/><path d="M359 259 L345 305 L380 319 L397 292 L377 272Z" fill="#c94d3f"/><path d="M352 277 L318 300 M378 278 L410 298" stroke="#3a3a40" stroke-width="7" stroke-linecap="round"/><path d="M351 310 L318 347 M379 314 L415 339" stroke="#202a36" stroke-width="9" stroke-linecap="round"/><path d="M295 356 L440 375 M308 365 L445 383" stroke="#292f39" stroke-width="4" stroke-linecap="round"/><path d="M344 230 L338 210 L365 205 L380 225" fill="#273b56"/></g><g fill="#fff" opacity=".8"><circle cx="110" cy="95" r="3"/><circle cx="690" cy="110" r="2"/><circle cx="580" cy="55" r="3"/></g></svg>`;
+ if(id==='workshop') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">${common}<path d="M0 365 Q200 310 420 365 T900 345 V500 H0Z" fill="#e7f1ed"/><path d="M130 355 V205 L270 110 L410 205 V365Z" fill="#75483b" stroke="#e6c99a" stroke-width="7"/><path d="M105 210 L270 85 L435 210Z" fill="#a52e38" stroke="#e6c99a" stroke-width="7"/><rect x="220" y="250" width="100" height="115" rx="8" fill="#332b30"/><rect x="150" y="225" width="55" height="65" fill="#f6d78e"/><rect x="335" y="225" width="48" height="65" fill="#f6d78e"/><path d="M0 392 H900" stroke="#fff" stroke-width="8" opacity=".6"/><g class="elf" transform="translate(520 270)"><circle cx="0" cy="0" r="18" fill="#d9a783"/><path d="M-18 -7 Q0 -36 20 -8 L14 2 H-15Z" fill="#2e7954"/><path d="M-23 22 Q0 8 22 24 L30 82 H-30Z" fill="#2f8a58"/><path d="M-12 80 L-18 115 M14 80 L20 115" stroke="#65402f" stroke-width="10"/><path d="M-22 34 L-54 58 M22 34 L53 48" stroke="#d9a783" stroke-width="9" stroke-linecap="round"/><path d="M-19 -8 L-34 -23 L-5 -18Z" fill="#d6bd79"/></g><g class="elf" transform="translate(665 295) scale(.8)"><circle cx="0" cy="0" r="18" fill="#c98d69"/><path d="M-18 -7 Q0 -36 20 -8 L14 2 H-15Z" fill="#bd3940"/><path d="M-23 22 Q0 8 22 24 L30 82 H-30Z" fill="#b72e3b"/><path d="M-12 80 L-18 115 M14 80 L20 115" stroke="#65402f" stroke-width="10"/><path d="M-22 34 L-54 58 M22 34 L53 48" stroke="#c98d69" stroke-width="9" stroke-linecap="round"/></g><rect x="480" y="385" width="250" height="18" rx="6" fill="#684638"/><g fill="#e4bd6b"><rect x="555" y="352" width="42" height="32" rx="4"/><rect x="620" y="360" width="48" height="24" rx="4"/></g><g fill="#fff"><circle cx="85" cy="115" r="3"/><circle cx="730" cy="90" r="2"/><circle cx="820" cy="175" r="3"/></g></svg>`;
+ if(id==='village') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">${common}<path d="M0 360 Q180 310 350 360 T900 350 V500 H0Z" fill="#dce9e6"/><g><path d="M85 330 V220 L180 150 L275 220 V350Z" fill="#5a433d" stroke="#d7bc8a" stroke-width="5"/><path d="M65 225 L180 130 L295 225Z" fill="#9d3039"/><rect x="125" y="250" width="48" height="55" fill="#ffd58c"/><rect x="200" y="250" width="40" height="55" fill="#ffd58c"/><path d="M610 355 V250 L700 190 L790 250 V365Z" fill="#344c4b" stroke="#d7bc8a" stroke-width="5"/><path d="M590 252 L700 170 L810 252Z" fill="#a22f3d"/><rect x="650" y="280" width="45" height="62" fill="#ffd58c"/><rect x="720" y="280" width="38" height="62" fill="#ffd58c"/></g><g class="smoke" fill="#fff" opacity=".6"><circle cx="210" cy="135" r="12"/><circle cx="220" cy="118" r="10"/><circle cx="230" cy="102" r="8"/></g><g class="train" transform="translate(0 0)"><rect x="-180" y="365" width="145" height="48" rx="9" fill="#9f303a" stroke="#e7c98e" stroke-width="4"/><rect x="-160" y="375" width="36" height="20" fill="#f8d991"/><rect x="-112" y="375" width="36" height="20" fill="#f8d991"/><circle cx="-145" cy="417" r="12" fill="#30343a"/><circle cx="-60" cy="417" r="12" fill="#30343a"/><path d="M-35 380 L-5 365 L-5 412 H-35Z" fill="#d5b36e"/></g><path d="M0 432 H900" stroke="#fff" stroke-width="5" opacity=".7"/></svg>`;
+ if(id==='snowglobe') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">${common}<circle cx="450" cy="250" r="190" fill="#b9d9dc" fill-opacity=".16" stroke="#e8f5f2" stroke-opacity=".65" stroke-width="5"/><path d="M290 340 Q450 290 610 340 L640 390 H260Z" fill="#eef8f5"/><path d="M350 365 l45-150 48 150h-28l28 35h-120l28-35Z M500 365l38-120 42 120h-24l24 31h-104l24-31Z" fill="#275447"/><g><circle cx="450" cy="275" r="52" fill="#fff"/><circle cx="450" cy="200" r="37" fill="#fff"/><circle cx="437" cy="193" r="4" fill="#24313a"/><circle cx="463" cy="193" r="4" fill="#24313a"/><path d="M449 201 L477 210 L450 216Z" fill="#d87839"/><path d="M421 164 Q450 135 479 164 L468 176 H430Z" fill="#a52e39"/><path d="M433 152 L448 125 L465 153Z" fill="#a52e39"/><circle cx="467" cy="151" r="7" fill="#fff"/></g><path d="M330 405 H570 L600 445 H300Z" fill="#a47748" stroke="#e8d4aa" stroke-width="5"/><g fill="#fff"><circle cx="355" cy="150" r="4"/><circle cx="540" cy="145" r="3"/><circle cx="390" cy="300" r="3"/><circle cx="520" cy="275" r="4"/></g></svg>`;
+ if(id==='fireworks') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><path d="M0 390 L80 390 V290 H145 V390 H220 V250 H290 V390 H370 V315 H440 V390 H520 V225 H600 V390 H680 V280 H750 V390 H820 V320 H900 V500 H0Z" fill="#101b32" stroke="#d4b16b" stroke-opacity=".35"/><g class="firework" fill="none" stroke="#f4d58d" stroke-width="4" stroke-linecap="round"><path d="M220 125 V55 M220 125 L170 75 M220 125 L270 75 M220 125 H150 M220 125 H290 M220 125 L180 180 M220 125 L260 180"/></g><g class="firework delay" fill="none" stroke="#9fe5d4" stroke-width="4" stroke-linecap="round"><path d="M650 140 V70 M650 140 L600 90 M650 140 L700 90 M650 140 H580 M650 140 H720 M650 140 L610 195 M650 140 L690 195"/></g><g fill="#f5d994"><circle cx="220" cy="125" r="9"/><circle cx="650" cy="140" r="8"/></g></svg>`;
+ if(id==='champagne') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><ellipse cx="450" cy="440" rx="340" ry="28" fill="#d8b36c" opacity=".2"/><g class="flame"><path d="M365 120 L430 300 L405 360 L330 145Z" fill="#d7e7e7" fill-opacity=".35" stroke="#f4dfac" stroke-width="4"/><path d="M535 120 L470 300 L495 360 L570 145Z" fill="#d7e7e7" fill-opacity=".35" stroke="#f4dfac" stroke-width="4"/><path d="M330 145 Q365 170 430 300 M570 145 Q535 170 470 300" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M405 360 H495 M450 360 V425 M385 425 H515" stroke="#e9d19b" stroke-width="5" fill="none"/><g fill="#f7df9b"><circle cx="300" cy="130" r="5"/><circle cx="610" cy="180" r="4"/><circle cx="270" cy="260" r="3"/><circle cx="640" cy="90" r="5"/></g></g></svg>`;
+ if(id==='clock') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><circle cx="450" cy="245" r="170" fill="#10192b" stroke="#d8b56f" stroke-width="9"/><circle cx="450" cy="245" r="150" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><g fill="#f4d99c" font-size="24" text-anchor="middle" font-family="Georgia"><text x="450" y="112">12</text><text x="580" y="253">3</text><text x="450" y="390">6</text><text x="320" y="253">9</text></g><g id="clockHour" transform="rotate(0 450 245)"><path d="M450 245 L450 155" stroke="#f5e3b5" stroke-width="10" stroke-linecap="round"/></g><g id="clockMinute" transform="rotate(0 450 245)"><path d="M450 245 L450 125" stroke="#f5e3b5" stroke-width="6" stroke-linecap="round"/></g><g id="clockSecond" transform="rotate(0 450 245)"><path d="M450 245 L450 112" stroke="#d8b56f" stroke-width="2"/></g><circle cx="450" cy="245" r="12" fill="#d8b56f"/><text id="clockCountdown" x="450" y="455" text-anchor="middle" fill="#f4d99c" font-size="17" font-family="Arial">Loading local countdown…</text></svg>`;
+ if(id==='aurora') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><path d="M0 170 Q150 5 300 130 T600 100 T900 90" stroke="#73e1c3" stroke-width="55" stroke-opacity=".28" fill="none"/><path d="M0 220 Q170 55 350 185 T700 150 T900 120" stroke="#9e8be8" stroke-width="38" stroke-opacity=".35" fill="none"/><path d="M0 390 H900 V500 H0Z" fill="#101a2c"/><path d="M100 390 V280 H180 V390 M230 390 V240 H330 V390 M380 390 V300 H470 V390 M560 390 V220 H670 V390 M720 390 V285 H820 V390" fill="#121b31" stroke="#d7b878" stroke-opacity=".3" stroke-width="3"/></svg>`;
+ if(id==='birthday') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><path d="M290 330 H610 V415 H290Z" fill="#e9b6bd" stroke="#fff0dd" stroke-width="5"/><path d="M325 255 H575 V335 H325Z" fill="#f7dfca" stroke="#fff0dd" stroke-width="5"/><path d="M345 245 Q450 210 555 245" stroke="#c66c81" stroke-width="12" fill="none"/><g class="flame" fill="#ffd77d"><path d="M370 245 Q350 210 375 185 Q400 220 370 245Z"/><path d="M450 245 Q430 210 455 185 Q480 220 450 245Z"/><path d="M530 245 Q510 210 535 185 Q560 220 530 245Z"/></g><g fill="#fff"><circle cx="240" cy="180" r="4"/><circle cx="680" cy="145" r="5"/><circle cx="720" cy="280" r="3"/></g></svg>`;
+ if(id==='business-contract') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="officeBg" x2="0" y2="1"><stop stop-color="#18283a"/><stop offset="1" stop-color="#665044"/></linearGradient></defs><rect width="900" height="500" fill="url(#officeBg)"/><rect x="85" y="55" width="730" height="270" rx="18" fill="#26384a" opacity=".42" stroke="#d7b878" stroke-opacity=".38"/><path d="M0 365 H900 V500 H0Z" fill="#30251f"/><path d="M140 365 L760 365 L835 435 L65 435Z" fill="#805d43" stroke="#d7b878" stroke-width="5"/><g class="contract-paper"><path d="M330 370 L570 370 L550 475 L350 475Z" fill="#f4ead7" stroke="#d7b878" stroke-width="4"/><path d="M365 395 H535 M365 415 H520 M365 435 H485" stroke="#8d8170" stroke-width="4"/><path d="M455 458 Q485 428 510 453" stroke="#9b4057" stroke-width="4" fill="none"/></g><g class="briefcase"><rect x="650" y="365" width="125" height="85" rx="10" fill="#392b28" stroke="#d7b878" stroke-width="5"/><path d="M690 365 V345 Q712 325 735 345 V365" fill="none" stroke="#d7b878" stroke-width="7"/><path d="M650 405 H775" stroke="#d7b878" stroke-width="4"/></g><g class="contract-spark" fill="#f5d994"><circle cx="210" cy="250" r="5"/><circle cx="700" cy="170" r="4"/><circle cx="570" cy="230" r="3"/></g></svg>`
+ if(id==='proposal-ring'||id==='proposal-flowers') {
+  const [proposer,partner]=(couplePair||'man-woman').split('-');
+  const hair=(x,g)=>g==='woman'?`<path d="M${x-28} 168 Q${x-27} 126 ${x} 130 Q${x+30} 128 ${x+30} 170 L${x+25} 225 L${x-25} 225Z" fill="#38252b"/><path d="M${x-26} 170 Q${x-40} 210 ${x-25} 242 M${x+26} 170 Q${x+40} 210 ${x+25} 242" stroke="#38252b" stroke-width="11" fill="none" stroke-linecap="round"/>`:g==='man'?`<path d="M${x-27} 164 Q${x-20} 128 ${x+4} 132 Q${x+29} 132 ${x+28} 166 L${x+20} 177 L${x-22} 177Z" fill="#30252a"/>`:`<path d="M${x-27} 166 Q${x-20} 130 ${x+4} 134 Q${x+28} 133 ${x+28} 166Z" fill="#49333d"/>`;
+  const standing=`<g><path d="M535 250 Q510 220 520 190 Q535 168 565 190 Q580 220 568 250 L574 405 L548 405 L540 280 L532 405 L505 405Z" fill="#9b4057"/><circle cx="545" cy="158" r="29" fill="#e0aa88"/>${hair(545,partner)}<path d="M521 255 Q485 275 474 320" stroke="#e0aa88" stroke-width="13" fill="none" stroke-linecap="round"/></g>`;
+  const kneeling=`<g class="proposal-proposer"><path d="M335 245 Q365 220 400 244 L430 305 L395 325 L360 285 L330 330 L290 330 Q290 300 315 280Z" fill="#293b55"/><path d="M335 320 L300 360 L365 365 L395 330" fill="none" stroke="#293b55" stroke-width="28" stroke-linecap="round"/><path d="M315 355 L275 355 M370 360 L410 360" stroke="#d0a080" stroke-width="14" stroke-linecap="round"/><circle cx="385" cy="190" r="29" fill="#c98d72"/>${hair(385,proposer)}<path d="M400 255 Q440 245 465 220" stroke="#c98d72" stroke-width="13" fill="none" stroke-linecap="round"/></g>`;
+  const offer=id==='proposal-ring'?`<g class="proposal-ring"><rect x="453" y="205" width="27" height="20" rx="5" fill="#9b243c"/><path d="M460 205 Q466 190 473 205" fill="none" stroke="#e8cf91" stroke-width="4"/><circle cx="466" cy="188" r="7" fill="none" stroke="#f6df9c" stroke-width="4"/><path class="proposal-sparkle" d="M466 169 V158 M466 218 V207 M447 188 H436 M496 188 H485" stroke="#ffe7a2" stroke-width="3" stroke-linecap="round"/></g>`:`<g class="proposal-flower"><path d="M462 218 Q450 245 466 265" stroke="#6e9b70" stroke-width="5" fill="none"/><g fill="#d98da4"><circle cx="460" cy="207" r="12"/><circle cx="475" cy="204" r="11"/><circle cx="467" cy="192" r="12"/><circle cx="451" cy="195" r="10"/></g><circle cx="465" cy="201" r="6" fill="#f4d58d"/><path d="M462 236 Q440 220 438 244 Q454 251 462 236 M466 244 Q487 225 490 249 Q478 258 466 244" fill="#739b76"/></g>`;
+  return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="proposalSky" x2="0" y2="1"><stop stop-color="#211a37"/><stop offset="1" stop-color="#94536b"/></linearGradient><radialGradient id="proposalMoon"><stop stop-color="#ffe8cf" stop-opacity=".8"/><stop offset="1" stop-color="#ffe8cf" stop-opacity="0"/></radialGradient></defs><rect width="900" height="500" fill="url(#proposalSky)"/><circle cx="720" cy="100" r="120" fill="url(#proposalMoon)"/><circle cx="720" cy="100" r="42" fill="#ffebd7"/><path d="M0 415 Q220 350 450 405 T900 390 V500 H0Z" fill="#263d36"/><g fill="#fff0e9" opacity=".8"><circle cx="125" cy="100" r="3"/><circle cx="250" cy="145" r="2"/><circle cx="430" cy="75" r="3"/><circle cx="820" cy="220" r="2"/></g>${standing}${kneeling}${offer}<g fill="#d7b878"><path d="M160 355 l8 -20 8 20 20 8 -20 8 -8 20 -8 -20 -20 -8Z" opacity=".7"/><path d="M755 315 l7 -17 7 17 17 7 -17 7 -7 17 -7 -17 -17 -7Z" opacity=".8"/></g>${Array.from({length:8},(_,i)=>`<path class="rose-petal" d="M${70+i*105} ${-20-i%3*25} q12 -18 24 0 q-12 20 -24 0" fill="#f3b2bd" opacity=".85"/>`).join('')}</svg>`;
+ }
+ if(id==='couple-hug'||id==='couple-kiss') { const [leftGender,rightGender]=(couplePair||'woman-man').split('-'); const figure=(x,g,coat,skin,delay)=>{const hair=g==='woman'?`<path d="M${x-37} 183 Q${x-34} 132 ${x} 140 Q${x+39} 135 ${x+39} 185 L${x+32} 250 L${x-32} 250Z" fill="#38252b"/><path d="M${x-34} 184 Q${x-48} 222 ${x-30} 255 M${x+34} 184 Q${x+48} 222 ${x+30} 255" stroke="#38252b" stroke-width="13" fill="none" stroke-linecap="round"/>` : g==='man'?`<path d="M${x-35} 178 Q${x-25} 137 ${x+5} 145 Q${x+35} 143 ${x+37} 178 L${x+24} 190 L${x-28} 190Z" fill="#30252a"/>`:`<path d="M${x-36} 180 Q${x-25} 139 ${x+5} 145 Q${x+35} 143 ${x+37} 180Z" fill="#49333d"/>`; return `<g class="couple-person" style="animation-delay:${delay}s"><path d="M${x-65} 420 Q${x-78} 300 ${x-38} 230 Q${x} 205 ${x+35} 235 Q${x+67} 300 ${x+55} 420Z" fill="${coat}"/><circle cx="${x}" cy="190" r="34" fill="${skin}"/>${hair}</g>`}; return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="romanticSky" x2="0" y2="1"><stop stop-color="#211a37"/><stop offset="1" stop-color="#8c5268"/></linearGradient><radialGradient id="moonGlow"><stop stop-color="#ffe7d1" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7d1" stop-opacity="0"/></radialGradient></defs><rect width="900" height="500" fill="url(#romanticSky)"/><circle cx="700" cy="105" r="115" fill="url(#moonGlow)"/><circle cx="700" cy="105" r="43" fill="#ffe9d6" opacity=".88"/><g fill="#fff0e9" opacity=".8"><circle cx="140" cy="90" r="3"/><circle cx="250" cy="150" r="2"/><circle cx="430" cy="75" r="3"/><circle cx="810" cy="220" r="2"/><circle cx="600" cy="55" r="2"/></g><path d="M0 410 Q220 350 450 405 T900 390 V500 H0Z" fill="#273b38"/><g class="couple ${id==='couple-hug'?'couple-hug':'couple-kiss'}" transform="translate(0 0)">${figure(405,leftGender,'#293b55','#c98d72',0)}${figure(495,rightGender,'#9b4057','#e0aa88',.15)}<path d="M410 285 Q450 330 490 285" stroke="#d6a18a" stroke-width="17" fill="none" stroke-linecap="round"/></g>${Array.from({length:9},(_,i)=>`<path class="rose-petal" d="M${90+i*90} ${-30-i%3*35} q12 -18 24 0 q-12 20 -24 0" fill="#f3b2bd" opacity=".8"/>`).join('')}</svg>`; }
+ if(id==='friendship'||id==='friendship-fistbump') { const [g1,g2]=(couplePair||'neutral-neutral').split('-'); const arm=id==='friendship-fistbump'?`<path d="M405 260 Q450 225 485 255" stroke="#d6a18a" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M470 245 L495 230" stroke="#d6a18a" stroke-width="17" stroke-linecap="round"/>`:`<path d="M385 265 Q450 330 515 265" stroke="#d6a18a" stroke-width="18" fill="none" stroke-linecap="round"/>`; return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="friendSky" x2="0" y2="1"><stop stop-color="#1d3446"/><stop offset="1" stop-color="#8a6570"/></linearGradient></defs><rect width="900" height="500" fill="url(#friendSky)"/><circle cx="720" cy="105" r="55" fill="#ffe8bd" opacity=".7"/><path d="M0 420 Q200 370 450 410 T900 400 V500 H0Z" fill="#29483d"/><g class="friend-figures"><g><path d="M325 245 Q350 205 405 225 L430 420 H300Z" fill="#477c83"/><circle cx="365" cy="185" r="34" fill="#c98d72"/><path d="M330 178 Q338 135 375 146 Q405 145 400 181Z" fill="#30252a"/></g><g><path d="M470 240 Q510 205 555 230 L590 420 H455Z" fill="#b85c72"/><circle cx="515" cy="185" r="34" fill="#e0aa88"/><path d="M480 180 Q485 137 520 145 Q555 143 550 180Z" fill="#49333d"/></g>${arm}</g><g fill="#f8d99b"><path d="M175 260 l8 -18 8 18 18 8 -18 8 -8 18 -8 -18 -18 -8Z"/><path d="M700 285 l7 -16 7 16 16 7 -16 7 -7 16 -7 -16 -16 -7Z"/></g><g fill="#fff" opacity=".7"><circle cx="140" cy="110" r="3"/><circle cx="260" cy="80" r="2"/><circle cx="620" cy="95" r="3"/></g></svg>`; }
+ if(id==='garden'||id==='wedding'||id==='romance') return `<svg viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice"><path d="M0 420 Q450 340 900 420 V500 H0Z" fill="#203d34"/><path d="M250 410 Q250 120 450 100 Q650 120 650 410" fill="none" stroke="#d7c29a" stroke-width="12"/><g fill="#d9a6ad"><circle cx="270" cy="190" r="24"/><circle cx="310" cy="145" r="20"/><circle cx="350" cy="125" r="18"/><circle cx="610" cy="190" r="24"/><circle cx="570" cy="145" r="20"/><circle cx="530" cy="125" r="18"/></g><path d="M450 405 V250 M450 300 L390 255 M450 330 L510 270" stroke="#7da17c" stroke-width="8" fill="none"/><g fill="#f2dca7"><circle cx="150" cy="330" r="8"/><circle cx="750" cy="310" r="8"/><circle cx="200" cy="240" r="5"/><circle cx="700" cy="230" r="5"/></g></svg>`;
+ return '';
+}
+
+function updateMidnightClock(){const stage=document.getElementById('sceneStage');if(!stage||currentScene!=='clock'||experienceMode!=='scene')return;const now=new Date();const h=now.getHours(),m=now.getMinutes(),sec=now.getSeconds();const hour=stage.querySelector('#clockHour'),minute=stage.querySelector('#clockMinute'),second=stage.querySelector('#clockSecond'),label=stage.querySelector('#clockCountdown');if(hour)hour.setAttribute('transform',`rotate(${(h%12)*30+m*.5} 450 245)`);if(minute)minute.setAttribute('transform',`rotate(${m*6+sec*.1} 450 245)`);if(second)second.setAttribute('transform',`rotate(${sec*6} 450 245)`);if(label){const target=new Date(now.getFullYear()+1,0,1,0,0,0,0);const left=target-now;const days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);label.textContent=`${days}d  ${String(hours).padStart(2,'0')}h  ${String(mins).padStart(2,'0')}m  ${String(secs).padStart(2,'0')}s · ${Intl.DateTimeFormat().resolvedOptions().timeZone||'Local time'}`;}}
+setInterval(updateMidnightClock,1000);
+
+function renderScenePicker(){const picker=document.getElementById('scenePicker');if(!picker)return;picker.innerHTML='';(sceneCatalog[currentOcc]||[]).forEach(scene=>{const b=document.createElement('button');b.className='scene-choice'+(scene.id===currentScene?' active':'');b.innerHTML=`<span class="scene-thumb">${scene.icon}</span><span><b>${scene.name}</b><small>${scene.desc}</small></span>`;b.onclick=()=>{currentScene=scene.id;renderScenePicker();updateScene();replay()};picker.appendChild(b)})}
+function setExperience(mode){experienceMode=mode;document.querySelectorAll('.experience-choice').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));document.getElementById('sceneControls').hidden=mode!=='scene';updateScene();initMotion();updatePreview()}
+function updateScene(){const stage=document.getElementById('sceneStage');if(!stage)return;stage.innerHTML=experienceMode==='scene'?sceneSVG(currentScene):'';const pairField=document.getElementById('couplePairField');if(pairField)pairField.hidden=!(experienceMode==='scene'&&['couple-hug','couple-kiss','proposal-ring','proposal-flowers','friendship','friendship-fistbump'].includes(currentScene));const card=document.getElementById('greeting');card.className='greeting'+(experienceMode==='card'?' no-story':'')+(experienceMode==='editorial'?' editorial-mode':'')+' scene-'+currentScene;document.getElementById('motionCanvas').style.display='block';document.querySelectorAll('.decoration').forEach(x=>x.style.display='');}
+let currentOcc='Christmas',currentTheme=0,currentUrl='',audioOn=false,previewMode='desktop',pendingGreeting=null,particleFrame=0,particles=[];
+function renderThemes(){const grid=document.getElementById('themeGrid');grid.innerHTML='';themes[currentOcc].forEach((t,i)=>{const b=document.createElement('button');b.className='theme'+(i===currentTheme?' active':'');b.innerHTML=`<div class="swatch" style="background:${t.bg}"></div><b>${t.name}</b><small>${t.desc}</small>`;b.onclick=()=>{currentTheme=i;renderThemes();updatePreview()};grid.appendChild(b)})}
+function setOccasion(o,el){currentOcc=o;currentTheme=0;currentScene=(sceneCatalog[o]||[])[0]?.id||'santa';experienceMode='card';document.querySelectorAll('.experience-choice').forEach(b=>b.classList.toggle('active',b.dataset.mode==='card'));document.getElementById('sceneControls').hidden=true;document.querySelectorAll('.occasion').forEach(x=>x.classList.toggle('active',x.dataset.occ===o));const defaults={Christmas:['Merry Christmas','Wishing you warmth, joy and a little magic this season.'], 'New Year':['Happy New Year','May the year ahead bring fresh beginnings, meaningful moments and wonderful possibilities.'],Birthday:['A day as wonderful as you','Wishing you a year filled with joy, laughter and everything that makes you happy.'],Friendship:['Friends make life brighter','Through every laugh, adventure and unexpected turn, I am grateful to have you by my side.'],Wedding:['A beautiful beginning','Together with our families, we invite you to celebrate a day filled with love and promise.'],Anniversary:['Still choosing you','Every year, every chapter, every little moment — I would choose you all over again.'], 'Valentine’s Day':['A little more love','You make ordinary moments feel extraordinary. Today is simply another reason to celebrate you.']};document.getElementById('headline').value=defaults[o][0];document.getElementById('message').value=defaults[o][1];const occasionCombo={'Christmas':'santa-snow','New Year':'stars-bokeh','Birthday':'confetti-stars','Wedding':'flowers-bokeh','Anniversary':'hearts-bokeh','Valentine’s Day':'hearts-hearts','Friendship':'puppy-hearts'};document.getElementById('effectCombo').value=occasionCombo[o]||'stars-bokeh';renderThemes();renderScenePicker();updateScene();updatePreview();initMotion()}
+function updatePreview(){const t=themes[currentOcc][currentTheme];const card=document.getElementById('greeting');card.style.background=t.bg;card.style.color=t.text;document.getElementById('previewOccasion').textContent=document.getElementById('headline').value.toUpperCase()||currentOcc.toUpperCase();document.getElementById('previewName').textContent=(document.getElementById('recipient').value.trim()||'Someone special')+'!';document.getElementById('previewMessage').textContent=document.getElementById('message').value;document.getElementById('previewFrom').textContent=document.getElementById('sender').value.trim()||'With love';document.getElementById('previewOccasion').style.color=t.text;document.getElementById('previewFrom').style.color=t.text;document.getElementById('previewMessage').style.color=t.text;const decoSymbols=currentOcc==='Valentine’s Day'?['♥','♡','♥','♡']:currentOcc==='Anniversary'?['♡','✦','♥','✧']:currentOcc==='Wedding'?['❀','♡','✧','❀']:currentOcc==='Birthday'?['✦','✧','✺','✦']:currentOcc==='Christmas'?['❄','✦','❄','✧']:['✦','✧','✦','✧'];document.querySelectorAll('.greeting .decoration').forEach((el,i)=>{el.textContent=decoSymbols[i]});card.dataset.atmosphere=currentOcc;document.title='A greeting for '+(document.getElementById('recipient').value||'you')+' — Everglow'}
+['recipient','sender','headline','message'].forEach(id=>document.getElementById(id).addEventListener('input',updatePreview));
+function applyMoment(value){
+ const presets={
+ general:{occ:'Christmas',headline:'A little joy, just for you',message:'Sending warm wishes and beautiful thoughts your way.',scene:null,mode:'card',hint:'A versatile greeting with the classic ambient animation.'},
+ friendship:{occ:'Friendship',headline:'Friends make life brighter',message:'Through every laugh, adventure and unexpected turn, I am grateful to have you by my side. Here is to many more memories together!',scene:'friendship',mode:'scene',hint:'A warm friendship story with two friends sharing a side-hug and a keepsake. Choose the character pairing below.'},
+ gf:{occ:'Valentine’s Day',headline:'Will you be my girlfriend?',message:'Every little moment with you feels special. I would love to make more memories together. Will you be my girlfriend?',scene:'proposal-flowers',pair:'man-woman',mode:'scene',hint:'A man kneels with a bouquet and asks a woman to be his girlfriend. Character pairing is editable below.'},
+ bf:{occ:'Valentine’s Day',headline:'Will you be my boyfriend?',message:'You make ordinary days feel extraordinary. I would love to see where this story takes us. Will you be my boyfriend?',scene:'proposal-flowers',pair:'woman-man',mode:'scene',hint:'A woman kneels with a bouquet and asks a man to be her boyfriend. Character pairing is editable below.'},
+ wife:{occ:'Valentine’s Day',headline:'Will you marry me?',message:'You are my favourite person and the future I dream of. Will you be my wife?',scene:'proposal-ring',pair:'man-woman',mode:'scene',hint:'A man kneels, opens a ring box and asks a woman to be his wife. Character pairing is editable below.'},
+ husband:{occ:'Valentine’s Day',headline:'Will you marry me?',message:'I choose you, today and for all the days ahead. Will you be my husband?',scene:'proposal-ring',pair:'woman-man',mode:'scene',hint:'A woman kneels, opens a ring box and asks a man to be her husband. Character pairing is editable below.'},
+ partner:{occ:'Valentine’s Day',headline:'Will you be my life partner?',message:'I would love to build something meaningful together. Will you join me as my life and business partner?',scene:'business-contract',pair:'neutral-neutral',mode:'scene',hint:'A professional partnership proposal: a contract on the table, signing pen and briefcase. Choose character pairing if you want people shown.'},
+ anniversary:{occ:'Anniversary',headline:'Still choosing you',message:'Every year brings another reason to be grateful for us. Here is to all the moments still to come.',scene:'couple-hug',mode:'scene',hint:'A romantic embrace scene for your shared journey.'},
+ wedding:{occ:'Wedding',headline:'Together with our families',message:'We joyfully invite you to celebrate our special day. Your presence would mean the world to us.',scene:'garden',mode:'scene',hint:'A floral garden-arch scene for wedding and engagement invitations.'},
+ client:{occ:'Birthday',headline:'Thank you for your trust',message:'We sincerely appreciate your continued trust and partnership. We look forward to creating more success together.',scene:null,mode:'editorial',hint:'A refined editorial layout for client appreciation. Replace the occasion and message as needed.'},
+ corporate:{occ:'New Year',headline:'Warm wishes from our team',message:'Thank you for being a valued part of our journey. Wishing you continued success and a wonderful year ahead.',scene:null,mode:'editorial',hint:'A clean corporate editorial invitation with subtle ambient particles.'}
+ };
+ const p=presets[value]||presets.general;const comboDefaults={gf:'hearts-bokeh',bf:'hearts-bokeh',wife:'hearts-bokeh',husband:'hearts-bokeh',partner:'stars-bokeh',friendship:'puppy-hearts',anniversary:'hearts-bokeh',wedding:'flowers-bokeh',client:'stars-bokeh',corporate:'stars-bokeh',general:'stars-bokeh'};document.getElementById('effectCombo').value=comboDefaults[value]||'stars-bokeh';
+ const occButton=document.querySelector(`.occasion[data-occ="${p.occ}"]`);
+ if(themes[p.occ]){currentOcc=p.occ;currentTheme=0;document.querySelectorAll('.occasion').forEach(x=>x.classList.toggle('active',x===occButton));renderThemes();}
+ document.getElementById('headline').value=p.headline;document.getElementById('message').value=p.message;
+ if(p.pair){couplePair=p.pair;document.getElementById('couplePair').value=couplePair;document.getElementById('effectCombo').value=data.effectCombo||'stars-bokeh';}if(p.scene){currentScene=p.scene;experienceMode='scene';renderScenePicker();}else{experienceMode=p.mode;}
+ document.querySelectorAll('.experience-choice').forEach(b=>b.classList.toggle('active',b.dataset.mode===experienceMode));document.getElementById('sceneControls').hidden=experienceMode!=='scene';
+ document.getElementById('momentHint').textContent=p.hint;
+ updateScene();updatePreview();initMotion();
+}
+document.getElementById('momentType').addEventListener('change',e=>applyMoment(e.target.value));
+document.getElementById('couplePair').addEventListener('change',e=>{couplePair=e.target.value;updateScene();});
+document.getElementById('effectCombo').addEventListener('change',()=>initMotion());
+document.getElementById('effectCount').addEventListener('change',()=>initMotion());
+document.getElementById('effectSize').addEventListener('change',()=>initMotion());
+function setPreview(mode){previewMode=mode;document.getElementById('desktopBtn').classList.toggle('active',mode==='desktop');document.getElementById('mobileBtn').classList.toggle('active',mode==='mobile');const card=document.getElementById('greeting');card.style.maxWidth=mode==='mobile'?'360px':'none';card.style.margin=mode==='mobile'?'0 auto':'0';card.style.minHeight=mode==='mobile'?'500px':'435px'}
+function replay(){const card=document.getElementById('greeting');if(experienceMode==='scene'&&currentOcc==='New Year'){burst()}else{initMotion()}const inner=card.querySelector('.greeting-inner');inner.style.animation='none';void card.offsetWidth;inner.style.animation='revealIn 1.25s cubic-bezier(.18,.72,.2,1) both';card.animate([{opacity:.35,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}],{duration:900,easing:'cubic-bezier(.2,.75,.25,1)'});document.querySelectorAll('.decoration').forEach((x,i)=>{x.animate([{transform:'translateY(12px) rotate(-10deg)',opacity:.1},{transform:'translateY(0) rotate(0)',opacity:1}],{duration:1000,delay:i*90,fill:'both'})})}
+function getGreeting(){return {occasion:currentOcc,theme:themes[currentOcc][currentTheme].name,scene:currentScene,experienceMode:experienceMode,couplePair:couplePair,effectCombo:document.getElementById('effectCombo')?.value||'stars-bokeh',effectCount:document.getElementById('effectCount')?.value||'30',effectSize:document.getElementById('effectSize')?.value||'1',headline:document.getElementById('headline').value,recipient:document.getElementById('recipient').value,sender:document.getElementById('sender').value,message:document.getElementById('message').value}}
+function publish(){pendingGreeting=getGreeting();document.getElementById('checkoutModal').classList.add('open')}
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('open')}
+function demoPayment(){closeCheckout();showToast('Demo payment approved — no charge was made.');const data=btoa(unescape(encodeURIComponent(JSON.stringify(pendingGreeting||getGreeting()))));currentUrl=location.href.split('#')[0]+'#greeting='+data;document.getElementById('shareUrl').value=currentUrl;document.getElementById('publishModal').classList.add('open')}
+function closeModal(){document.getElementById('publishModal').classList.remove('open')}
+async function copyLink(){try{await navigator.clipboard.writeText(currentUrl);showToast('Preview link copied.')}catch(e){document.getElementById('shareUrl').select();document.execCommand('copy');showToast('Preview link copied.')}}
+function shareWhatsApp(){const g=getGreeting();const txt=`${g.headline}, ${g.recipient}! ${g.message}\n${currentUrl}`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
+function openGreeting(){window.open(currentUrl,'_blank','noopener')}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function toggleMusic(){audioOn=!audioOn;document.getElementById('musicBtn').textContent=audioOn?'Ⅱ':'♪';document.getElementById('musicStatus').textContent=audioOn?'Demo ambience on':'Sound off';if(audioOn){showToast('Audio demo control enabled. Add licensed music in production.')} }
+function loadShared(){if(!location.hash.startsWith('#greeting='))return;try{const data=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(10)))));currentOcc=themes[data.occasion]?data.occasion:'Christmas';currentTheme=Math.max(0,themes[currentOcc].findIndex(t=>t.name===data.theme));currentScene=(sceneCatalog[currentOcc]||[]).some(x=>x.id===data.scene)?data.scene:(sceneCatalog[currentOcc]||[])[0]?.id||'santa';experienceMode=['card','editorial','scene'].includes(data.experienceMode)?data.experienceMode:'card';couplePair=['man-woman','woman-man','man-man','woman-woman','neutral-neutral','neutral'].includes(data.couplePair)?data.couplePair:'man-woman';document.getElementById('couplePair').value=couplePair;document.getElementById('effectCombo').value=data.effectCombo||'stars-bokeh';document.getElementById('effectCount').value=['6','12','30'].includes(String(data.effectCount))?String(data.effectCount):'30';document.getElementById('effectSize').value=['0.7','1','1.4'].includes(String(data.effectSize))?String(data.effectSize):'1';document.querySelectorAll('.experience-choice').forEach(b=>b.classList.toggle('active',b.dataset.mode===experienceMode));document.getElementById('sceneControls').hidden=experienceMode!=='scene';document.querySelectorAll('.occasion').forEach(x=>x.classList.toggle('active',x.dataset.occ===currentOcc));document.getElementById('recipient').value=data.recipient||'';document.getElementById('sender').value=data.sender||'';document.getElementById('headline').value=data.headline||'';document.getElementById('message').value=data.message||'';renderThemes();renderScenePicker();updateScene();updatePreview();document.body.classList.add('recipient-mode');const cta=document.getElementById('receiverCtaLink');if(cta){cta.textContent=(data.ctaText||'Create your card today')+' ↗';if(data.ctaUrl){cta.href=data.ctaUrl;cta.target='_blank';cta.rel='noopener';cta.onclick=null;}}document.getElementById('studio').scrollIntoView() }catch(e){showToast('This greeting link could not be opened.')}}
+function startYourCard(){history.replaceState(null,'',location.href.split('#')[0]);document.body.classList.remove('recipient-mode');document.getElementById('studio').scrollIntoView({behavior:'smooth'});showToast('Start creating your own greeting.')}
+function initMotion(){
+ const canvas=document.getElementById('motionCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');
+ const resize=()=>{const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);let count=Number(document.getElementById('effectCount')?.value||30);particles=Array.from({length:count},()=>({x:Math.random()*r.width,y:Math.random()*r.height,z:.4+Math.random()*1.8,v:.25+Math.random()*1.1,a:.22+Math.random()*.58,s:1+Math.random()*2.4,drift:(Math.random()-.5)*.7,phase:Math.random()*7,rot:Math.random()*Math.PI*2}))};
+ resize();if(window.ResizeObserver&&!canvas.dataset.observed){new ResizeObserver(resize).observe(canvas);canvas.dataset.observed='1'}cancelAnimationFrame(particleFrame);
+ const drawHeart=(x,y,size,rotation,alpha,color)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(size/18,size/18);ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,6);ctx.bezierCurveTo(-18,-5,-10,-17,0,-8);ctx.bezierCurveTo(10,-17,18,-5,0,6);ctx.fill();ctx.restore()};
+ function draw(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+  const combo=document.getElementById('effectCombo')?.value||'stars-bokeh';
+  const [foreground,background]=combo.split('-');
+  const sizeFactor=Number(document.getElementById('effectSize')?.value||1);
+  particles.forEach(p=>{
+   ctx.save();ctx.translate(p.x,p.y);ctx.scale(sizeFactor,sizeFactor);ctx.translate(-p.x,-p.y);
+   const speed=background==='snow'?1.25:.42;p.y+=p.v*p.z*speed;p.x+=p.drift+Math.sin(Date.now()/1900+p.phase)*.2;
+   if(p.y>h+20){p.y=-16;p.x=Math.random()*w}if(p.x>w+15)p.x=-15;
+   const pulse=.58+.42*Math.sin(Date.now()/780+p.phase),alpha=p.a*pulse;
+   // Ambient background layer
+   if(background==='snow'){
+    ctx.globalAlpha=alpha;ctx.strokeStyle='#fffdf5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x-3,p.y);ctx.lineTo(p.x+3,p.y);ctx.moveTo(p.x,p.y-3);ctx.lineTo(p.x,p.y+3);ctx.moveTo(p.x-2,p.y-2);ctx.lineTo(p.x+2,p.y+2);ctx.stroke();
+   }else if(background==='hearts'){
+    drawHeart(p.x,p.y,5+p.s*1.5,p.rot,alpha,Math.random()>.5?'#ff9db6':'#ffd4df');
+   }else if(background==='bokeh'){
+    const r=p.s*8,g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,'#fffbe7');g.addColorStop(.24,'#f4d58cbb');g.addColorStop(1,'#e8c46f00');ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+   }else if(background==='flowers'||background==='stars'){
+    ctx.globalAlpha=alpha;ctx.fillStyle=background==='flowers'?'#f4c4d1':'#fff1bb';ctx.font='16px serif';ctx.fillText(background==='flowers'?'✿':'✦',p.x,p.y);
+   }else if(background==='confetti'){
+    ctx.globalAlpha=alpha;ctx.fillStyle=['#f5d27a','#f6a6bd','#a9d8ca','#ffffff'][Math.floor(p.phase*10)%4];ctx.fillRect(p.x,p.y,p.s*1.4,p.s*2.6);
+   }
+   // Foreground motif layer: intentionally independent of background layer
+   ctx.globalAlpha=Math.min(1,alpha+.18);
+   if(foreground==='hearts')drawHeart(p.x+8,p.y-5,6+p.s*1.5,p.rot,alpha,'#ff9db6');
+   else if(foreground==='stars'){ctx.fillStyle='#f9df9d';ctx.font='17px Georgia';ctx.fillText('✦',p.x+6,p.y-4)}
+   else if(foreground==='snow'){ctx.fillStyle='#fffdf5';ctx.font='16px serif';ctx.fillText('❄',p.x+6,p.y-4)}
+   else if(foreground==='bokeh'){const rr=5+p.s*3,gg=ctx.createRadialGradient(p.x+6,p.y-4,0,p.x+6,p.y-4,rr);gg.addColorStop(0,'#fff7d8');gg.addColorStop(1,'#f4d58c00');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(p.x+6,p.y-4,rr,0,Math.PI*2);ctx.fill()}
+   else if(foreground==='puppy'){ctx.font='20px serif';ctx.fillText('🐶',p.x+5,p.y+5)}
+   else if(foreground==='santa'){ctx.font='21px serif';ctx.fillText('🎅',p.x+5,p.y+5)}
+   else if(foreground==='reindeer'){ctx.font='20px serif';ctx.fillText('🦌',p.x+5,p.y+5)}
+   else if(foreground==='flowers'){ctx.fillStyle='#f6c4d2';ctx.font='17px serif';ctx.fillText('✿',p.x+6,p.y-4)}
+   else if(foreground==='petals'){ctx.fillStyle='#f6b9c9';ctx.font='18px serif';ctx.fillText('🌸',p.x+5,p.y+4)}
+   else if(foreground==='butterflies'){ctx.font='19px serif';ctx.fillText('🦋',p.x+5,p.y+4)}
+   else if(foreground==='confetti'){ctx.fillStyle='#f5d27a';ctx.fillRect(p.x+5,p.y-5,3,7)}
+   ctx.globalAlpha=1;
+   ctx.restore();
+  });
+  particleFrame=requestAnimationFrame(draw)
+ }
+ draw()
+}
+
+function burst(){const canvas=document.getElementById('motionCanvas'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight;let bits=Array.from({length:90},()=>({x:w*(.2+Math.random()*.6),y:h*(.18+Math.random()*.38),a:Math.random()*Math.PI*2,v:1.5+Math.random()*4,life:50+Math.random()*30}));function frame(){ctx.clearRect(0,0,w,h);bits.forEach(b=>{b.x+=Math.cos(b.a)*b.v;b.y+=Math.sin(b.a)*b.v+.035;b.life--;ctx.globalAlpha=Math.max(0,b.life/80);ctx.fillStyle=Math.random()>.45?'#ffe7a2':'#ffffff';ctx.beginPath();ctx.arc(b.x,b.y,1.5,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;bits=bits.filter(b=>b.life>0);if(bits.length)requestAnimationFrame(frame);else initMotion()}frame()}
+
+// MODEL 3 — Excel campaign tools integrated with the Everglow V11.3 greeting engine.
+let bulkRows=[],bulkMade=false;
+const EVERGLOW_MESSAGE_LIMIT=300;
+const EVERGLOW_MESSAGE_COUNT_KEY='everglow_v11_whatsapp_send_actions_used_v1';
+function getWhatsAppActionsUsed(){try{return Math.max(0,Math.min(EVERGLOW_MESSAGE_LIMIT,Number(localStorage.getItem(EVERGLOW_MESSAGE_COUNT_KEY))||0));}catch(e){return 0;}}
+function setWhatsAppActionsUsed(value){const count=Math.max(0,Math.min(EVERGLOW_MESSAGE_LIMIT,Number(value)||0));try{localStorage.setItem(EVERGLOW_MESSAGE_COUNT_KEY,String(count));}catch(e){}return count;}
+
+/* V11.4 recipient delivery modes */
+function setRecipientMode(mode,btn){
+ document.querySelectorAll('.mode-pill').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ const help=document.getElementById('recipientModeHelp');
+ if(mode==='single'){help.textContent='Single recipient is selected. Build and publish one greeting as usual.';}
+ else{help.textContent='Multiple recipients selected. Paste a list below or choose Upload Excel / CSV to create a separate personalised link for each person.';openBulkFromStudio();}
+}
+function openBulkFromStudio(){
+ const btn=document.querySelector('.mode-pill.gold-mode');
+ document.querySelectorAll('.mode-pill').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ const help=document.getElementById('recipientModeHelp');
+ if(help)help.textContent='Excel / CSV campaign mode. Each recipient gets their own personalised Everglow link.';
+ const el=document.getElementById('bulkStudio');
+ if(el&&!el.classList.contains('open'))el.classList.add('open');
+ if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function loadBulkManual(){
+ const raw=(document.getElementById('bulkManual')?.value||'').trim();
+ if(!raw){showToast('Paste at least one recipient first.');return;}
+ const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const parsed=lines.map(line=>line.split(/[\t,;|]/).map(x=>x.trim().replace(/^["']|["']$/g,'')));
+ let start=0;
+ if(parsed.length && /^(receiver ?name|name|recipient)$/i.test(parsed[0][0]||''))start=1;
+ const rows=parsed.slice(start).filter(r=>r[0]&&r[1]).map((r,i)=>[i+1,r[0],r[1],r[2]||'']);
+ if(!rows.length){showToast('Use one row per person: Name, Mobile Number, optional Message Type.');return;}
+ bulkRows=rows.map(r=>({sno:String(r[0]),name:r[1],mobile:r[2],type:r[3],link:''}));
+ bulkMade=false;renderBulkRows();updateBulkStats();showToast(rows.length+' recipients loaded.');
+}
+
+function toggleBulkStudio(e){if(e)e.preventDefault();const el=document.getElementById('bulkStudio');el.classList.toggle('open');if(el.classList.contains('open'))el.scrollIntoView({behavior:'smooth',block:'start'});}
+const bulkNorm=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function bulkLoadRows(data){
+ if(!data.length){showToast('The spreadsheet is empty.');return;}
+ const h=data[0],find=keys=>h.findIndex(x=>keys.includes(bulkNorm(x)));
+ const ni=find(['receivername','name','recipient','recipientname','fullname']),mi=find(['mobilenumber','mobile','phone','phonenumber','whatsappnumber']),ti=find(['messagetype','type','occasion','eventtype']),si=find(['sno','serialnumber','no']);
+ if(ni<0||mi<0){showToast('Required columns: Receiver Name and Mobile Number.');return;}
+ bulkRows=data.slice(1).filter(r=>r.some(x=>String(x??'').trim())).map((r,i)=>({sno:String(si>=0?r[si]||i+1:i+1),name:String(r[ni]??'').trim(),mobile:String(r[mi]??'').trim(),type:String(ti>=0?r[ti]??'':'').trim()})).filter(r=>r.name&&r.mobile);
+ bulkMade=false;renderBulkRows();updateBulkStats();showToast(bulkRows.length+' contacts loaded.');
+}
+function loadBulkSample(){bulkLoadRows([['S.No.','Receiver Name','Mobile Number','Message Type'],[1,'Rahul','919876543210','Birthday'],[2,'Priya','919876543211','Anniversary'],[3,'Amit','919876543212','Festival']]);}
+function clearBulk(){bulkRows=[];bulkMade=false;const f=document.getElementById('bulkFile');if(f)f.value='';renderBulkRows();updateBulkStats();}
+document.getElementById('bulkFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!window.XLSX){showToast('Excel reader could not load. Check your internet connection.');return;}try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});bulkLoadRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false}));}catch(err){showToast('Could not read this spreadsheet.');}});
+function bulkBaseGreeting(r){
+ const g=getGreeting();
+ const type=r.type||'special occasion',sender=document.getElementById('bulkSender').value.trim()||'Your Organisation';
+ const headline=document.getElementById('bulkHeadline').value.trim()||g.headline;
+ const message=document.getElementById('bulkMessage').value.replaceAll('{{name}}',r.name).replaceAll('{{type}}',type).replaceAll('{{sender}}',sender);
+ return {...g,recipient:r.name,sender,headline,message,ctaText:document.getElementById('bulkCta').value.trim()||'Create your message today',ctaUrl:document.getElementById('bulkGumroad').value.trim()};
+}
+function encodeEverglowGreeting(g){return btoa(unescape(encodeURIComponent(JSON.stringify(g))));}
+function bulkLinkFor(r){return location.href.split('#')[0]+'#greeting='+encodeEverglowGreeting(bulkBaseGreeting(r));}
+function generateBulkLinks(){
+ if(!bulkRows.length)return;
+ const pending=bulkRows.map((r,i)=>({r,i})).filter(x=>!x.r.link);
+ if(!pending.length){showToast('All loaded recipients already have links.');return;}
+ pending.forEach(({r,i})=>{bulkRows[i]={...r,link:bulkLinkFor(r)};});
+ bulkMade=bulkRows.some(r=>!!r.link);renderBulkRows();updateBulkStats();
+ showToast('Generated '+pending.length+' personalised greeting links. No WhatsApp credits used.');
+}
+function updateBulkStats(){
+ const used=getWhatsAppActionsUsed();
+ document.getElementById('bulkTotal').textContent=bulkRows.length;
+ document.getElementById('bulkLinks').textContent=bulkRows.filter(r=>!!r.link).length;
+ document.getElementById('bulkReady').textContent=bulkRows.filter(r=>!!r.link).length;
+ document.getElementById('bulkLifetime').textContent=used+' / '+EVERGLOW_MESSAGE_LIMIT;
+ document.getElementById('bulkGenerate').disabled=!bulkRows.some(r=>!r.link);
+ document.getElementById('bulkGenerate').textContent='Generate Everglow links';
+ document.getElementById('bulkDownload').disabled=!bulkRows.some(r=>!!r.link);
+ document.getElementById('bulkCopyAll').disabled=!bulkRows.some(r=>!!r.link);
+}
+function renderBulkRows(){const body=document.getElementById('bulkTbody');if(!bulkRows.length){body.innerHTML='<tr><td colspan="6" style="text-align:center;color:#9ca3af">Upload a spreadsheet or load sample contacts.</td></tr>';return;}const exhausted=getWhatsAppActionsUsed()>=EVERGLOW_MESSAGE_LIMIT;body.innerHTML=bulkRows.map((r,i)=>`<tr><td>${escapeBulk(r.sno)}</td><td>${escapeBulk(r.name)}</td><td>${escapeBulk(r.mobile)}</td><td>${escapeBulk(r.type)}</td><td class="bulk-link" title="${escapeBulk(r.link||'')}">${escapeBulk(r.link||'Not generated')}</td><td>${r.link?`<button class="bulk-action" onclick="previewBulk(${i})">Preview</button><button class="bulk-action" onclick="copyBulk(${i})">Copy</button><button class="bulk-action gold" onclick="whatsappBulk(${i})" ${exhausted?'disabled title="300 WhatsApp send actions used"':''}>WhatsApp</button>`:'—'}</td></tr>`).join('');}
+function escapeBulk(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function previewBulk(i){const r=bulkRows[i],g=bulkBaseGreeting(r);currentOcc=themes[g.occasion]?g.occasion:'Christmas';currentTheme=Math.max(0,themes[currentOcc].findIndex(t=>t.name===g.theme));currentScene=g.scene;experienceMode=g.experienceMode;document.getElementById('recipient').value=g.recipient;document.getElementById('sender').value=g.sender;document.getElementById('headline').value=g.headline;document.getElementById('message').value=g.message;renderThemes();renderScenePicker();updateScene();updatePreview();document.getElementById('studio').scrollIntoView({behavior:'smooth'});showToast('Previewing '+r.name+' in Everglow V11.3.');}
+async function copyBulk(i){const link=bulkRows[i].link;try{await navigator.clipboard.writeText(link);showToast('Personalised link copied.');}catch(e){prompt('Copy this greeting link:',link);}}
+function whatsappBulk(i){
+ const r=bulkRows[i],phone=String(r.mobile).replace(/\D/g,'');
+ if(!r||!r.link){showToast('Generate this recipient’s greeting link first.');return;}
+ if(!phone){showToast('Add the country code to the mobile number.');return;}
+ const used=getWhatsAppActionsUsed();
+ if(used>=EVERGLOW_MESSAGE_LIMIT){showToast('300 WhatsApp send actions used. This package has no remaining credits.');updateBulkStats();renderBulkRows();return;}
+ const msg=`Hello ${r.name}! We have a special message for you. Open your personalised greeting: ${r.link}`;
+ const waWindow=window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener');
+ if(!waWindow){showToast('WhatsApp could not be opened. Allow pop-ups and try again; no credit was used.');return;}
+ setWhatsAppActionsUsed(used+1);
+ updateBulkStats();renderBulkRows();
+ showToast('WhatsApp handoff started. '+(EVERGLOW_MESSAGE_LIMIT-used-1)+' of 20 send actions remaining. Press Send in WhatsApp to send the message.');
+}
+function downloadBulkExcel(){if(!bulkMade||!window.XLSX)return;const data=[['S.No.','Receiver Name','Mobile Number','Message Type','Unique Everglow Link','Delivery Status'],...bulkRows.filter(r=>r.link).map(r=>[r.sno,r.name,r.mobile,r.type,r.link,'Not sent'])];const ws=XLSX.utils.aoa_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Everglow Campaign');XLSX.writeFile(wb,'Everglow_Model3_Personalised_Links.xlsx');}
+async function copyAllBulkLinks(){try{await navigator.clipboard.writeText(bulkRows.filter(r=>r.link).map(r=>`${r.name}\t${r.mobile}\t${r.link}`).join('\n'));showToast('All personalised links copied.');}catch(e){showToast('Clipboard access unavailable. Download the Excel file instead.');}}
+
+renderThemes();renderScenePicker();updateScene();updatePreview();updateBulkStats();document.getElementById('sceneControls').hidden=true;loadShared();initMotion();if(location.hash.startsWith('#greeting='))initMotion();
+</script>
+</body>
+</html>
