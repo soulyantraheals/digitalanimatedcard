@@ -262,6 +262,29 @@ body.recipient-mode .receiver-cta p {
   }
 }
 
+
+/* Keep animated SVG artwork inside the full portrait greeting card. */
+body.recipient-mode .greeting .scene-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+body.recipient-mode .greeting .scene-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+body.recipient-mode .greeting #motionCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 </style>
 </head>
 <body>
@@ -496,7 +519,7 @@ setInterval(updateMidnightClock,1000);
 
 function renderScenePicker(){const picker=document.getElementById('scenePicker');if(!picker)return;picker.innerHTML='';(sceneCatalog[currentOcc]||[]).forEach(scene=>{const b=document.createElement('button');b.className='scene-choice'+(scene.id===currentScene?' active':'');b.innerHTML=`<span class="scene-thumb">${scene.icon}</span><span><b>${scene.name}</b><small>${scene.desc}</small></span>`;b.onclick=()=>{currentScene=scene.id;renderScenePicker();updateScene();replay()};picker.appendChild(b)})}
 function setExperience(mode){experienceMode=mode;document.querySelectorAll('.experience-choice').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));document.getElementById('sceneControls').hidden=mode!=='scene';updateScene();initMotion();updatePreview()}
-function updateScene(){const stage=document.getElementById('sceneStage');if(!stage)return;stage.innerHTML=experienceMode==='scene'?sceneSVG(currentScene):'';const pairField=document.getElementById('couplePairField');if(pairField)pairField.hidden=!(experienceMode==='scene'&&['couple-hug','couple-kiss','proposal-ring','proposal-flowers','friendship','friendship-fistbump'].includes(currentScene));const card=document.getElementById('greeting');card.className='greeting'+(experienceMode==='card'?' no-story':'')+(experienceMode==='editorial'?' editorial-mode':'')+' scene-'+currentScene;document.getElementById('motionCanvas').style.display='block';document.querySelectorAll('.decoration').forEach(x=>x.style.display='');}
+function updateScene(){const stage=document.getElementById('sceneStage');if(!stage)return;stage.innerHTML=experienceMode==='scene'?sceneSVG(currentScene):'';if(document.body.classList.contains('recipient-mode')&&currentScene==='clock'){const svg=stage.querySelector('svg');if(svg){svg.setAttribute('viewBox','225 -150 450 800');svg.setAttribute('preserveAspectRatio','xMidYMid meet');}}const pairField=document.getElementById('couplePairField');if(pairField)pairField.hidden=!(experienceMode==='scene'&&['couple-hug','couple-kiss','proposal-ring','proposal-flowers','friendship','friendship-fistbump'].includes(currentScene));const card=document.getElementById('greeting');card.className='greeting'+(experienceMode==='card'?' no-story':'')+(experienceMode==='editorial'?' editorial-mode':'')+' scene-'+currentScene;document.getElementById('motionCanvas').style.display='block';document.querySelectorAll('.decoration').forEach(x=>x.style.display='');}
 let currentOcc='Christmas',currentTheme=0,currentUrl='',audioOn=false,previewMode='desktop',pendingGreeting=null,particleFrame=0,particles=[];
 function renderThemes(){const grid=document.getElementById('themeGrid');grid.innerHTML='';themes[currentOcc].forEach((t,i)=>{const b=document.createElement('button');b.className='theme'+(i===currentTheme?' active':'');b.innerHTML=`<div class="swatch" style="background:${t.bg}"></div><b>${t.name}</b><small>${t.desc}</small>`;b.onclick=()=>{currentTheme=i;renderThemes();updatePreview()};grid.appendChild(b)})}
 function setOccasion(o,el){currentOcc=o;currentTheme=0;currentScene=(sceneCatalog[o]||[])[0]?.id||'santa';experienceMode='card';document.querySelectorAll('.experience-choice').forEach(b=>b.classList.toggle('active',b.dataset.mode==='card'));document.getElementById('sceneControls').hidden=true;document.querySelectorAll('.occasion').forEach(x=>x.classList.toggle('active',x.dataset.occ===o));const defaults={Christmas:['Merry Christmas','Wishing you warmth, joy and a little magic this season.'], 'New Year':['Happy New Year','May the year ahead bring fresh beginnings, meaningful moments and wonderful possibilities.'],Birthday:['A day as wonderful as you','Wishing you a year filled with joy, laughter and everything that makes you happy.'],Friendship:['Friends make life brighter','Through every laugh, adventure and unexpected turn, I am grateful to have you by my side.'],Wedding:['A beautiful beginning','Together with our families, we invite you to celebrate a day filled with love and promise.'],Anniversary:['Still choosing you','Every year, every chapter, every little moment — I would choose you all over again.'], 'Valentine’s Day':['A little more love','You make ordinary moments feel extraordinary. Today is simply another reason to celebrate you.']};document.getElementById('headline').value=defaults[o][0];document.getElementById('message').value=defaults[o][1];const occasionCombo={'Christmas':'santa-snow','New Year':'stars-bokeh','Birthday':'confetti-stars','Wedding':'flowers-bokeh','Anniversary':'hearts-bokeh','Valentine’s Day':'hearts-hearts','Friendship':'puppy-hearts'};document.getElementById('effectCombo').value=occasionCombo[o]||'stars-bokeh';renderThemes();renderScenePicker();updateScene();updatePreview();initMotion()}
